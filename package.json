@@ -1,0 +1,16 @@
+{
+  "name": "tracepilot-security-triage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A dependency-free security log investigation and alert triage agent demo.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test": "node --test",
+    "triage": "node scripts/triage.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 498" width="1140" height="498" role="img" aria-labelledby="title desc">
+  <title id="title">TracePilot 调查与回放架构</title>
+  <desc id="desc">Node.js 服务连接浏览器与 FastAPI。LangChain Agent 调用三类工具，校验结果后按运行编号写入 SQLite。回放读取原始快照，无需重新调查。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path fill="#56dbcf" d="M0 0 10 5 0 10z"/>
+    </marker>
+    <style>
+      text {font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill:#c1d1dc; font-size:18px}
+      .name {font-size:24px; font-weight:700; fill:#f1f8fc}
+      .tag {font:600 15px monospace; letter-spacing:1.4px; fill:#66e2d6}
+      .code {font:17px monospace;fill:#c9dbe9}
+      .node {fill:#102332;stroke:#2b4656;stroke-width:1.5}
+      .line {stroke:#56dbcf;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .label {font-size:16px;fill:#8cddd8}
+    </style>
+  </defs>
+  <rect width="1140" height="498" rx="18" fill="#07131c"/>
+  <g transform="translate(28 26)">
+    <rect width="308" height="178" rx="13" class="node"/>
+    <text x="23" y="35" class="tag">01  /  WORKSPACE</text>
+    <text x="23" y="74" class="name">浏览器与 Node.js</text>
+    <text x="23" y="115">选择告警，发起调查</text>
+    <text x="23" y="146">查看报告，保存复核意见</text>
+  </g>
+  <g transform="translate(416 26)">
+    <rect width="308" height="178" rx="13" fill="#0b2d33" stroke="#388f90" stroke-width="1.5"/>
+    <text x="23" y="35" class="tag">02  /  INVESTIGATION</text>
+    <text x="23" y="74" class="name">FastAPI 与 LangChain</text>
+    <text x="23" y="115">LangGraph 编排工具调用</text>
+    <text x="23" y="146">离线策略或可选在线模型</text>
+  </g>
+  <g transform="translate(804 26)">
+    <rect width="308" height="178" rx="13" class="node"/>
+    <text x="23" y="35" class="tag">03  /  TOOLS</text>
+    <text x="23" y="74" class="name">告警证据与知识库</text>
+    <text x="23" y="115">事件、资产、用户与情报</text>
+    <text x="23" y="146">BM25 检索处置手册</text>
+  </g>
+  <g transform="translate(416 294)">
+    <rect width="308" height="178" rx="13" fill="#0b2d33" stroke="#388f90" stroke-width="1.5"/>
+    <text x="23" y="35" class="tag">04  /  VALIDATION</text>
+    <text x="23" y="74" class="name">结构与证据校验</text>
+    <text x="23" y="115">检查工具返回、ID 与事实</text>
+    <text x="23" y="146">契约异常时最多修正一次</text>
+  </g>
+  <g transform="translate(28 294)">
+    <rect width="308" height="178" rx="13" class="node"/>
+    <text x="23" y="35" class="tag">05  /  HISTORY</text>
+    <text x="23" y="74" class="name">FastAPI 与 SQLite</text>
+    <text x="23" y="115">按 run_id 存储报告和快照</text>
+    <text x="23" y="146">每次调查保留最新复核意见</text>
+  </g>
+  <g transform="translate(804 294)">
+    <rect width="308" height="178" rx="13" class="node"/>
+    <text x="23" y="35" class="tag">RUN STATUS</text>
+    <text x="23" y="74" class="name">调查状态</text>
+    <text x="23" y="115" class="code">ok  /  needs_review</text>
+    <text x="23" y="146">另记执行失败或校验失败</text>
+  </g>
+  <path d="M336 115H412" class="line"/>
+  <path d="M724 102H800 M804 128H728" class="line"/>
+  <path d="M570 204V290" class="line"/>
+  <path d="M416 383H340" class="line"/>
+  <path d="M724 383H800" class="line"/>
+  <path d="M182 290V208" class="line" marker-start="url(#arrow)"/>
+  <text x="195" y="254" class="label">复核与回放</text>
+  <text x="585" y="254" class="label">输出与调用记录</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "dataset_id": "tracepilot-contrastive-v2",
+  "seed": 20261223,
+  "case_count": 24,
+  "pair_count": 12,
+  "cases_sha256": "d21bd22dfe219dbbfdc3a489e0e1a90fd95dab711ff191163d3279415f68dd6f",
+  "labels_sha256": "65c6d14289c8a5e65226a968a9c0484e93739682fd59e6890a58d963c96d119d"
+}

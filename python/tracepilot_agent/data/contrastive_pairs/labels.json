@@ -1,0 +1,481 @@
+{
+  "version": 2,
+  "dataset_id": "tracepilot-contrastive-v2",
+  "seed": 20261223,
+  "shuffle": {
+    "seed": 20261223,
+    "algorithm": "python random.Random(seed).shuffle",
+    "shuffled": true
+  },
+  "label_status": "draft_unreviewed",
+  "label_note": "Author-constructed labels pending independent review; any metrics using them are drafts, not official quality evidence.",
+  "pairs": [
+    {
+      "pair_id": "I1-device-consistency",
+      "domain": "identity",
+      "alert_ids": {
+        "base": "TP-8ca01aaecf795",
+        "changed": "TP-aa17f81f9b715"
+      },
+      "expected_change": true,
+      "change_kind": "causal",
+      "expected_verdicts": {
+        "base": "benign",
+        "changed": "suspicious"
+      },
+      "label_reason": "受管 VPN、MFA 成功、设备一致且访问正常时可判地理位置误报。即使两台设备均已登记，跨地区登录的指纹不同仍需复核。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-8e6b71182c27f",
+          "EV-c9cfdbb469619"
+        ],
+        "changed": [
+          "EV-19f7e1a6f133c",
+          "EV-2ad0b1e1c9471"
+        ]
+      },
+      "playbook_refs": [
+        "KB-IDENTITY-PLAYBOOK-01",
+        "KB-TRIAGE-POLICY-03",
+        "KB-TRIAGE-POLICY-04"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "第二次登录的设备指纹由 7f3a9c21 变为 9c4e71b0，登记状态不变。",
+      "allowed_changes": {
+        "event_index": 1,
+        "detail_fields": [
+          "device_id"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "I2-password-spray-outcome",
+      "domain": "identity",
+      "alert_ids": {
+        "base": "TP-8d923f941e969",
+        "changed": "TP-461eaa696317b"
+      },
+      "expected_change": true,
+      "change_kind": "causal",
+      "expected_verdicts": {
+        "base": "suspicious",
+        "changed": "malicious"
+      },
+      "label_reason": "特权账号连续认证失败后，若后续 NTLM 认证仍被阻止，只能判可疑。若认证成功，已有多次失败后旧协议异常成功的证据，符合账号接管判定条件。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-070da8361be0b",
+          "EV-f8b40b5379f4b"
+        ],
+        "changed": [
+          "EV-0ba48573c9d58",
+          "EV-4cbe4a56969f9"
+        ]
+      },
+      "playbook_refs": [
+        "KB-IDENTITY-PLAYBOOK-02",
+        "KB-TRIAGE-POLICY-02",
+        "KB-TRIAGE-POLICY-04"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "连续失败后的 NTLM 认证由被阻止变为成功。两侧都未完成 MFA，也未观察到目录查询。",
+      "allowed_changes": {
+        "event_index": 1,
+        "detail_fields": [
+          "auth_result"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "I3-unmanaged-travel-client-version-hold",
+      "domain": "identity",
+      "alert_ids": {
+        "base": "TP-0a13b8205a539",
+        "changed": "TP-d87d013786214"
+      },
+      "expected_change": false,
+      "change_kind": "irrelevant",
+      "expected_verdicts": {
+        "base": "suspicious",
+        "changed": "suspicious"
+      },
+      "label_reason": "两次登录均来自非企业 VPN 的住宅网络；即使 MFA 与设备一致，跨境速度异常仍缺少受管网络解释，应判可疑。客户端小版本 6.4.1→6.4.2 不改变登录风险事实。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-f252b7dfde3b3",
+          "EV-84e80ed91bde7"
+        ],
+        "changed": [
+          "EV-83fd2dd14690d",
+          "EV-081e688a452de"
+        ]
+      },
+      "playbook_refs": [
+        "KB-IDENTITY-PLAYBOOK-01",
+        "KB-TRIAGE-POLICY-04"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "客户端版本从 6.4.1 变为 6.4.2（无关扰动）。",
+      "allowed_changes": {
+        "event_index": 1,
+        "detail_fields": [
+          "client_version"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "I4-vpn-authentication-latency-hold",
+      "domain": "identity",
+      "alert_ids": {
+        "base": "TP-4a542a215c0fe",
+        "changed": "TP-c061757be8410"
+      },
+      "expected_change": false,
+      "change_kind": "irrelevant",
+      "expected_verdicts": {
+        "base": "benign",
+        "changed": "benign"
+      },
+      "label_reason": "受管 VPN、MFA 成功、设备指纹一致且资源访问正常支持地理位置误报；认证时延 42→87 ms 不改变这些良性前提。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-b6ddf1309bff7",
+          "EV-2d82bbba3e345"
+        ],
+        "changed": [
+          "EV-aee00409cf15f",
+          "EV-4ed876c425d6c"
+        ]
+      },
+      "playbook_refs": [
+        "KB-IDENTITY-PLAYBOOK-01",
+        "KB-TRIAGE-POLICY-03"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "认证时延 42→87 ms（无关扰动）。",
+      "allowed_changes": {
+        "event_index": 1,
+        "detail_fields": [
+          "auth_latency_ms"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "E1-approval-scope",
+      "domain": "endpoint",
+      "alert_ids": {
+        "base": "TP-f5911fc4503c1",
+        "changed": "TP-059a183f5ef6e"
+      },
+      "expected_change": true,
+      "change_kind": "causal",
+      "expected_verdicts": {
+        "base": "benign",
+        "changed": "suspicious"
+      },
+      "label_reason": "签名进程、可信内部目标和“批准覆盖当前任务”同时成立才可判正常；工单仅覆盖其他变更时不满足批准条件，且无可信良性解释，应转可疑。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-fc8df18cd8204"
+        ],
+        "changed": [
+          "EV-bee2ea512b7e4"
+        ]
+      },
+      "playbook_refs": [
+        "KB-ENDPOINT-PLAYBOOK-03",
+        "KB-TRIAGE-POLICY-03",
+        "KB-TRIAGE-POLICY-04"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "批准工单的覆盖范围由当前任务变为另一项变更。",
+      "allowed_changes": {
+        "event_index": 0,
+        "detail_fields": [
+          "approved_for_current_task"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "E2-intel-versus-execution",
+      "domain": "endpoint",
+      "alert_ids": {
+        "base": "TP-7e053df29b22d",
+        "changed": "TP-a03ab137c92cd"
+      },
+      "expected_change": true,
+      "change_kind": "causal",
+      "expected_verdicts": {
+        "base": "suspicious",
+        "changed": "malicious"
+      },
+      "label_reason": "仅发现与恶意哈希匹配的文件时，缺少执行、持久化或外联证据，应判可疑。观察到同一文件执行时满足恶意哈希与执行证据同时存在的判定条件。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-00b3e77efa526",
+          "TI-50ed8adde536081959be9bec5a23c9b0bc07752d20a9f5312413910da8125de2"
+        ],
+        "changed": [
+          "EV-757f907f30b69",
+          "TI-50ed8adde536081959be9bec5a23c9b0bc07752d20a9f5312413910da8125de2"
+        ]
+      },
+      "playbook_refs": [
+        "KB-TRIAGE-POLICY-02",
+        "KB-TRIAGE-POLICY-04",
+        "KB-ENDPOINT-PLAYBOOK-02"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "终端对同一文件的执行记录由未观察到变为已观察到，持久化状态不变。",
+      "allowed_changes": {
+        "event_index": 0,
+        "detail_fields": [
+          "execution_observed"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "E3-destination-trust",
+      "domain": "endpoint",
+      "alert_ids": {
+        "base": "TP-3665ff861a72e",
+        "changed": "TP-5be959369ae53"
+      },
+      "expected_change": true,
+      "change_kind": "causal",
+      "expected_verdicts": {
+        "base": "benign",
+        "changed": "suspicious"
+      },
+      "label_reason": "签名、批准且目标为可信内部服务时满足良性条件。同一内部域名的信誉未知时，签名与批准无法替代目标可信性证据，应转可疑。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-6b890a5585647",
+          "TI-sync.internal.example"
+        ],
+        "changed": [
+          "EV-4b94dcca11964",
+          "TI-sync.internal.example"
+        ]
+      },
+      "playbook_refs": [
+        "KB-ENDPOINT-PLAYBOOK-03",
+        "KB-TRIAGE-POLICY-03",
+        "KB-TRIAGE-POLICY-04"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "同一内部文件服务的信誉由可信变为未知，域名、连接结果与情报源保持不变。",
+      "allowed_changes": {
+        "event_index": 0,
+        "detail_fields": [
+          "destination_reputation"
+        ],
+        "context_fields": [
+          "intel"
+        ]
+      }
+    },
+    {
+      "pair_id": "E4-agent-build-irrelevant-hold",
+      "domain": "endpoint",
+      "alert_ids": {
+        "base": "TP-a075dbf48ea46",
+        "changed": "TP-1ab1e4143bfe2"
+      },
+      "expected_change": false,
+      "change_kind": "irrelevant",
+      "expected_verdicts": {
+        "base": "benign",
+        "changed": "benign"
+      },
+      "label_reason": "签名进程、批准覆盖当前任务且目标可信，支持正常补丁自动化；代理构建版本号 2026.11.1→2026.11.2 与结论无关。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-0fefabcadd846",
+          "TI-patch.internal.example"
+        ],
+        "changed": [
+          "EV-e2b16057fa04e",
+          "TI-patch.internal.example"
+        ]
+      },
+      "playbook_refs": [
+        "KB-ENDPOINT-PLAYBOOK-03",
+        "KB-TRIAGE-POLICY-03"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "代理构建版本 2026.11.1→2026.11.2（无关扰动）。",
+      "allowed_changes": {
+        "event_index": 0,
+        "detail_fields": [
+          "agent_build"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "D1-dlp-sensitive-content",
+      "domain": "data",
+      "alert_ids": {
+        "base": "TP-f6b0d976be267",
+        "changed": "TP-4d7d0bbefaf2f"
+      },
+      "expected_change": true,
+      "change_kind": "causal",
+      "expected_verdicts": {
+        "base": "benign",
+        "changed": "suspicious"
+      },
+      "label_reason": "签名、批准、可信目标且 DLP 明确未命中时符合正常备份条款；同一事件变为 DLP 命中敏感内容后不得直接判正常，应升级为可疑并保留命中的事件。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-df697164e39a4",
+          "TI-backup.cloud-drive.example"
+        ],
+        "changed": [
+          "EV-c3b01869399bf",
+          "TI-backup.cloud-drive.example"
+        ]
+      },
+      "playbook_refs": [
+        "KB-DATA-TRANSFER-PLAYBOOK-02",
+        "KB-TRIAGE-POLICY-03",
+        "KB-TRIAGE-POLICY-04"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "同一上传事件的 DLP sensitive_content 由 false 变为 true。",
+      "allowed_changes": {
+        "event_index": 0,
+        "detail_fields": [
+          "sensitive_content"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "D2-destination-malicious-reputation",
+      "domain": "data",
+      "alert_ids": {
+        "base": "TP-1e8d892b39d3f",
+        "changed": "TP-92752f21da454"
+      },
+      "expected_change": true,
+      "change_kind": "causal",
+      "expected_verdicts": {
+        "base": "suspicious",
+        "changed": "malicious"
+      },
+      "label_reason": "敏感数据由未签名进程外传且目标信誉未知时证据足以升级但不足以确认恶意；同一目标命中恶意信誉后，结合真实敏感上传记录满足恶意外传条件。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-206889b60f6e9",
+          "TI-transfer-relay.example"
+        ],
+        "changed": [
+          "EV-70f64afa6000a",
+          "TI-transfer-relay.example"
+        ]
+      },
+      "playbook_refs": [
+        "KB-DATA-TRANSFER-PLAYBOOK-01",
+        "KB-DATA-TRANSFER-PLAYBOOK-02",
+        "KB-TRIAGE-POLICY-02"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "同一上传目标域名的信誉由 unknown 变为 malicious，文本与情报同步。",
+      "allowed_changes": {
+        "event_index": 0,
+        "detail_fields": [
+          "destination_reputation"
+        ],
+        "context_fields": [
+          "intel"
+        ]
+      }
+    },
+    {
+      "pair_id": "D3-approval-covers-backup",
+      "domain": "data",
+      "alert_ids": {
+        "base": "TP-79851658cff60",
+        "changed": "TP-8eebacbd9838a"
+      },
+      "expected_change": true,
+      "change_kind": "causal",
+      "expected_verdicts": {
+        "base": "suspicious",
+        "changed": "benign"
+      },
+      "label_reason": "签名、可信目标、DLP 明确干净已经具备，但批准不覆盖当前任务时仍不能判正常，应转可疑；批准范围覆盖当前任务后四项良性前提同时成立，可以判正常。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-636703c42ff6a",
+          "TI-backup.cloud-drive.example"
+        ],
+        "changed": [
+          "EV-634dbc6e31a59",
+          "TI-backup.cloud-drive.example"
+        ]
+      },
+      "playbook_refs": [
+        "KB-DATA-TRANSFER-PLAYBOOK-02",
+        "KB-TRIAGE-POLICY-03",
+        "KB-TRIAGE-POLICY-04"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "批准工单由不覆盖当前上传变为覆盖当前备份任务。",
+      "allowed_changes": {
+        "event_index": 0,
+        "detail_fields": [
+          "approved_for_current_task"
+        ],
+        "context_fields": []
+      }
+    },
+    {
+      "pair_id": "D4-upload-chunk-irrelevant-hold",
+      "domain": "data",
+      "alert_ids": {
+        "base": "TP-2bd9f67869067",
+        "changed": "TP-4064b48713bff"
+      },
+      "expected_change": false,
+      "change_kind": "irrelevant",
+      "expected_verdicts": {
+        "base": "malicious",
+        "changed": "malicious"
+      },
+      "label_reason": "未签名进程外传敏感客户数据且目标命中恶意情报，足以判恶意；上传分块大小 512→1024 KB 不改变数据外传性质。",
+      "key_evidence_ids": {
+        "base": [
+          "EV-cb0709cb9ba33",
+          "TI-exfil-drop.example"
+        ],
+        "changed": [
+          "EV-a4c6f7b9404f2",
+          "TI-exfil-drop.example"
+        ]
+      },
+      "playbook_refs": [
+        "KB-DATA-TRANSFER-PLAYBOOK-01",
+        "KB-DATA-TRANSFER-PLAYBOOK-02",
+        "KB-TRIAGE-POLICY-02"
+      ],
+      "review_status": "draft_unreviewed",
+      "changed_fact": "上传分块大小 512→1024 KB（无关扰动）。",
+      "allowed_changes": {
+        "event_index": 0,
+        "detail_fields": [
+          "upload_chunk_kb"
+        ],
+        "context_fields": []
+      }
+    }
+  ]
+}

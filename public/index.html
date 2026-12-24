@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TracePilot：带调查轨迹与证据链的安全告警分诊 Agent。"
+    />
+    <title>TracePilot · 安全告警调查台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="TracePilot 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3 27 8v7c0 7.2-4.7 11.8-11 14-6.3-2.2-11-6.8-11-14V8l11-5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m10.5 16 3.4 3.5 7.8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <strong>TracePilot</strong>
+          <small>SECURITY TRIAGE AGENT</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <div class="system-status">
+          <span class="pulse-dot"></span>
+          演示环境在线
+        </div>
+        <button class="button button-ghost" id="resetDemo" type="button">
+          重置规则案例
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="queue-panel">
+        <div class="overview">
+          <div>
+            <p class="eyebrow">ALERT QUEUE</p>
+            <h1>告警分诊队列</h1>
+          </div>
+          <div class="live-pill"><span></span>LOCAL</div>
+        </div>
+
+        <div class="metric-grid" id="metricGrid">
+          <div class="metric">
+            <span>待调查</span>
+            <strong id="pendingCount">—</strong>
+          </div>
+          <div class="metric">
+            <span>高风险</span>
+            <strong id="highRiskCount">—</strong>
+          </div>
+          <div class="metric">
+            <span>已处理</span>
+            <strong id="doneCount">—</strong>
+          </div>
+        </div>
+
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="搜索告警、主机或账号" autocomplete="off" />
+        </label>
+
+        <div class="filter-row" id="filterRow" role="group" aria-label="按状态筛选">
+          <button class="filter active" data-filter="all" type="button">全部</button>
+          <button class="filter" data-filter="pending" type="button">待调查</button>
+          <button class="filter" data-filter="done" type="button">已处理</button>
+        </div>
+
+        <div class="alert-list" id="alertList" aria-live="polite">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </aside>
+
+      <section class="detail-panel" id="detailPanel" aria-live="polite">
+        <div class="loading-screen">
+          <div class="radar"></div>
+          <p>正在载入调查队列…</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

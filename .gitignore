@@ -1,0 +1,45 @@
+# Local credentials and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+.npmrc
+.pypirc
+# Environments and generated files
+.venv/
+venv/
+.agent_venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.pip-cache/
+node_modules/
+coverage/
+.coverage*
+htmlcov/
+dist/
+build/
+# Runtime files and third-party datasets
+/data/
+/output/
+/tmp/
+.tmp/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.zip
+*.har
+*.jsonl
+# Editors
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "name": "tracepilot-retrieval-eval-v1",
+  "description": "Independent small retrieval test set: 8 Chinese, 8 English/mixed answerable queries, and 8 out-of-domain queries. Acceptable chunk IDs are pre-listed; out-of-domain has no acceptable chunk and must return no hit.",
+  "top_k": 3,
+  "queries": [
+    {
+      "id": "ZH-01",
+      "language": "zh",
+      "category": "answerable",
+      "query": "跨地区登录时，哪些条件可以判定为地理位置误报？",
+      "acceptable_chunk_ids": [
+        "KB-IDENTITY-PLAYBOOK-01",
+        "KB-TRIAGE-POLICY-03"
+      ]
+    },
+    {
+      "id": "ZH-02",
+      "language": "zh",
+      "category": "answerable",
+      "query": "旧版 NTLM 成功登录前出现多次失败，应如何调查？",
+      "acceptable_chunk_ids": [
+        "KB-IDENTITY-PLAYBOOK-02",
+        "KB-TRIAGE-POLICY-02"
+      ]
+    },
+    {
+      "id": "ZH-03",
+      "language": "zh",
+      "category": "answerable",
+      "query": "WINWORD 启动 PowerShell 下载脚本属于什么风险？",
+      "acceptable_chunk_ids": [
+        "KB-ENDPOINT-PLAYBOOK-01",
+        "KB-ENDPOINT-PLAYBOOK-02"
+      ]
+    },
+    {
+      "id": "ZH-04",
+      "language": "zh",
+      "category": "answerable",
+      "query": "已批准的签名补丁工具连接内部目标能否判为误报？",
+      "acceptable_chunk_ids": [
+        "KB-ENDPOINT-PLAYBOOK-03",
+        "KB-TRIAGE-POLICY-03"
+      ]
+    },
+    {
+      "id": "ZH-05",
+      "language": "zh",
+      "category": "answerable",
+      "query": "大流量上传何时可以判定为正常的备份活动？",
+      "acceptable_chunk_ids": [
+        "KB-DATA-TRANSFER-PLAYBOOK-02",
+        "KB-TRIAGE-POLICY-03"
+      ]
+    },
+    {
+      "id": "ZH-06",
+      "language": "zh",
+      "category": "answerable",
+      "query": "风险评分怎么由严重度与信号权重相加？",
+      "acceptable_chunk_ids": [
+        "KB-EVIDENCE-POLICY-02"
+      ]
+    },
+    {
+      "id": "ZH-07",
+      "language": "zh",
+      "category": "answerable",
+      "query": "为什么不能引用工具没有返回的事件 ID？",
+      "acceptable_chunk_ids": [
+        "KB-TRIAGE-POLICY-05",
+        "KB-EVIDENCE-POLICY-01",
+        "KB-EVIDENCE-POLICY-03"
+      ]
+    },
+    {
+      "id": "ZH-08",
+      "language": "zh",
+      "category": "answerable",
+      "query": "证据不足或只有单个异常信号时应怎么定级？",
+      "acceptable_chunk_ids": [
+        "KB-TRIAGE-POLICY-01",
+        "KB-TRIAGE-POLICY-04"
+      ]
+    },
+    {
+      "id": "EN-01",
+      "language": "en",
+      "category": "answerable",
+      "query": "impossible travel corporate VPN MFA success device fingerprint consistent",
+      "acceptable_chunk_ids": [
+        "KB-IDENTITY-PLAYBOOK-01",
+        "KB-TRIAGE-POLICY-03"
+      ]
+    },
+    {
+      "id": "EN-02",
+      "language": "en",
+      "category": "answerable",
+      "query": "password spraying many failed logins followed by legacy auth success",
+      "acceptable_chunk_ids": [
+        "KB-IDENTITY-PLAYBOOK-02",
+        "KB-IDENTITY-PLAYBOOK-03"
+      ]
+    },
+    {
+      "id": "EN-03",
+      "language": "en",
+      "category": "answerable",
+      "query": "WINWORD starts hidden PowerShell DownloadString certutil persistence",
+      "acceptable_chunk_ids": [
+        "KB-ENDPOINT-PLAYBOOK-01",
+        "KB-ENDPOINT-PLAYBOOK-02"
+      ]
+    },
+    {
+      "id": "EN-04",
+      "language": "en",
+      "category": "answerable",
+      "query": "approved signed deployment script with trusted internal destination",
+      "acceptable_chunk_ids": [
+        "KB-ENDPOINT-PLAYBOOK-03",
+        "KB-TRIAGE-POLICY-03"
+      ]
+    },
+    {
+      "id": "EN-05",
+      "language": "en",
+      "category": "answerable",
+      "query": "DLP sensitive content upload from approved signed backup to trusted target",
+      "acceptable_chunk_ids": [
+        "KB-DATA-TRANSFER-PLAYBOOK-01",
+        "KB-DATA-TRANSFER-PLAYBOOK-02",
+        "KB-TRIAGE-POLICY-03"
+      ]
+    },
+    {
+      "id": "EN-06",
+      "language": "en",
+      "category": "answerable",
+      "query": "malicious IOC plus suspicious process chain or persistence",
+      "acceptable_chunk_ids": [
+        "KB-TRIAGE-POLICY-02",
+        "KB-ENDPOINT-PLAYBOOK-02",
+        "KB-ENDPOINT-PLAYBOOK-01"
+      ]
+    },
+    {
+      "id": "EN-07",
+      "language": "en",
+      "category": "answerable",
+      "query": "cannot invent citation IDs not returned by search_security_knowledge",
+      "acceptable_chunk_ids": [
+        "KB-TRIAGE-POLICY-05",
+        "KB-EVIDENCE-POLICY-01",
+        "KB-EVIDENCE-POLICY-03"
+      ]
+    },
+    {
+      "id": "MIX-01",
+      "language": "mixed",
+      "category": "answerable",
+      "query": "MFA成功但设备指纹不一致的跨境登录",
+      "acceptable_chunk_ids": [
+        "KB-IDENTITY-PLAYBOOK-01",
+        "KB-TRIAGE-POLICY-04"
+      ]
+    },
+    {
+      "id": "OOD-01",
+      "language": "en",
+      "category": "out_of_domain",
+      "query": "sourdough bread fermentation schedule and oven temperature",
+      "acceptable_chunk_ids": []
+    },
+    {
+      "id": "OOD-02",
+      "language": "en",
+      "category": "out_of_domain",
+      "query": "premier league football standings this weekend",
+      "acceptable_chunk_ids": []
+    },
+    {
+      "id": "OOD-03",
+      "language": "en",
+      "category": "out_of_domain",
+      "query": "how do I replace a bicycle brake cable",
+      "acceptable_chunk_ids": []
+    },
+    {
+      "id": "OOD-04",
+      "language": "en",
+      "category": "out_of_domain",
+      "query": "photosynthesis chlorophyll light reactions in plants",
+      "acceptable_chunk_ids": []
+    },
+    {
+      "id": "OOD-05",
+      "language": "en",
+      "category": "out_of_domain",
+      "query": "annual personal income tax refund deadline",
+      "acceptable_chunk_ids": []
+    },
+    {
+      "id": "OOD-06",
+      "language": "en",
+      "category": "out_of_domain",
+      "query": "tokyo subway station map and tourist pass",
+      "acceptable_chunk_ids": []
+    },
+    {
+      "id": "OOD-07",
+      "language": "en",
+      "category": "out_of_domain",
+      "query": "rust borrow checker ownership tutorial",
+      "acceptable_chunk_ids": []
+    },
+    {
+      "id": "OOD-08",
+      "language": "en",
+      "category": "out_of_domain",
+      "query": "chocolate chip cookie recipe with butter and sugar",
+      "acceptable_chunk_ids": []
+    }
+  ]
+}

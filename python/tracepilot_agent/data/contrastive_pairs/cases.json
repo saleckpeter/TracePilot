@@ -1,0 +1,1585 @@
+{
+  "version": 2,
+  "dataset_id": "tracepilot-contrastive-v2",
+  "seed": 20261223,
+  "shuffled": true,
+  "description": "Unlabelled contrastive cases; scoring labels are in labels.json.",
+  "cases": [
+    {
+      "alert": {
+        "id": "TP-aa17f81f9b715",
+        "title": "同一账号短时间内跨地区登录",
+        "description": "账号在 30 分钟内从两个地区完成认证，请结合 VPN、MFA 与设备上下文判断。",
+        "severity": "medium",
+        "source": "Identity",
+        "kind": "identity",
+        "rule": "Impossible Travel",
+        "business_context": "受管企业账号；登录来源与设备信息来自身份平台。",
+        "tags": [
+          "identity"
+        ],
+        "entity": {
+          "user": "pilot.user.17",
+          "host": "idp-sso",
+          "ip": "192.0.2.17"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-19f7e1a6f133c",
+          "timestamp": "2026-11-15T01:00:00Z",
+          "source": "Identity",
+          "message": "账号通过公司新加坡 VPN 完成 MFA 登录，设备指纹登记为 7f3a9c21，资源访问正常。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": true,
+            "mfa_success": true,
+            "device_id": "7f3a9c21",
+            "device_known": true,
+            "resource_access": "normal",
+            "geo": "SG"
+          },
+          "raw": "auth=success vpn=managed mfa=ok device=7f3a9c21 device_known=true access=normal geo=SG"
+        },
+        {
+          "id": "EV-2ad0b1e1c9471",
+          "timestamp": "2026-11-15T01:29:00Z",
+          "source": "Identity",
+          "message": "账号通过公司上海 VPN 完成 MFA 登录，已登记设备的指纹为 9c4e71b0，资源访问正常。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": true,
+            "mfa_success": true,
+            "device_id": "9c4e71b0",
+            "device_known": true,
+            "resource_access": "normal",
+            "geo": "CN"
+          },
+          "raw": "auth=success vpn=managed mfa=ok device=9c4e71b0 device_known=true access=normal geo=CN"
+        }
+      ],
+      "asset": {
+        "hostname": "idp-sso",
+        "owner": "Identity Platform",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "示例用户",
+        "department": "Operations",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-4a542a215c0fe",
+        "title": "受管 VPN 用户的跨地区登录",
+        "description": "账号在两处受管 VPN 出口完成认证，并访问日常业务资源。",
+        "severity": "medium",
+        "source": "Identity",
+        "kind": "identity",
+        "rule": "Impossible Travel",
+        "business_context": "常规运营账号；登录上下文来自身份平台。",
+        "tags": [
+          "identity"
+        ],
+        "entity": {
+          "user": "pilot.user.44",
+          "host": "idp-sso",
+          "ip": "192.0.2.44"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-b6ddf1309bff7",
+          "timestamp": "2026-11-15T04:00:00Z",
+          "source": "Identity",
+          "message": "账号通过公司新加坡 VPN 完成 MFA 登录，设备指纹 b2f19a7c 已登记且访问正常，认证时延 35 ms。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": true,
+            "mfa_success": true,
+            "device_id": "b2f19a7c",
+            "device_known": true,
+            "device_consistent": true,
+            "resource_access": "normal",
+            "geo": "SG",
+            "auth_latency_ms": 35
+          },
+          "raw": "auth=success vpn=managed mfa=ok device=b2f19a7c device_consistent=true device_known=true access=normal geo=SG auth_latency_ms=35"
+        },
+        {
+          "id": "EV-2d82bbba3e345",
+          "timestamp": "2026-11-15T04:26:00Z",
+          "source": "Identity",
+          "message": "账号通过公司上海 VPN 完成 MFA 登录，设备指纹与首次登录一致（b2f19a7c），访问正常，认证时延 42 ms。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": true,
+            "mfa_success": true,
+            "device_id": "b2f19a7c",
+            "device_known": true,
+            "device_consistent": true,
+            "resource_access": "normal",
+            "geo": "CN",
+            "auth_latency_ms": 42
+          },
+          "raw": "auth=success vpn=managed mfa=ok device=b2f19a7c device_consistent=true device_known=true access=normal geo=CN auth_latency_ms=42"
+        }
+      ],
+      "asset": {
+        "hostname": "idp-sso",
+        "owner": "Identity Platform",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "示例用户",
+        "department": "Operations",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-79851658cff60",
+        "title": "签名备份代理使用范围待核对",
+        "description": "签名备份代理向企业备份目标上传归档，DLP 未发现敏感内容；请核对授权范围。",
+        "severity": "medium",
+        "source": "DLP",
+        "kind": "data",
+        "rule": "Approved Backup Scope Mismatch",
+        "business_context": "财务系统测试归档；备份变更单与 DLP 结果来自独立系统。",
+        "tags": [
+          "data"
+        ],
+        "entity": {
+          "user": "pilot.user.83",
+          "host": "fin-ws-083",
+          "ip": "10.15.0.83"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-636703c42ff6a",
+          "timestamp": "2026-11-15T11:00:00Z",
+          "source": "DLP",
+          "message": "签名备份代理向企业备份目标上传归档，DLP 未发现敏感内容；所关联的批准工单仅覆盖另一项备份任务，不覆盖当前上传。",
+          "details": {
+            "process_name": "backup-agent.exe",
+            "signed": true,
+            "approved": true,
+            "approved_for_current_task": false,
+            "destination_host": "backup.cloud-drive.example",
+            "destination_trusted": true,
+            "sensitive_content": false,
+            "dlp_status": "clean",
+            "bytes": 734003200
+          },
+          "raw": "process=backup-agent.exe signed=true approved=true approved_for_current_task=false target=backup.cloud-drive.example destination_trusted=true sensitive_content=false dlp_status=clean bytes=734003200"
+        }
+      ],
+      "asset": {
+        "hostname": "fin-ws-083",
+        "owner": "Finance",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "财务测试账号",
+        "department": "Finance",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "backup.cloud-drive.example",
+          "type": "domain",
+          "reputation": "trusted",
+          "confidence": 0.99,
+          "labels": [
+            "Approved backup target"
+          ],
+          "summary": "企业批准的备份目标域名。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-4064b48713bff",
+        "title": "未签名进程上传敏感客户数据到外部域名",
+        "description": "DLP 发现敏感客户数据经未签名进程上传，目标命中外部情报记录。",
+        "severity": "high",
+        "source": "DLP",
+        "kind": "data",
+        "rule": "Sensitive Data Upload to External Destination",
+        "business_context": "客服终端包含客户资料；需要保全证据并评估通知义务。",
+        "tags": [
+          "data"
+        ],
+        "entity": {
+          "user": "pilot.user.94",
+          "host": "cs-ws-094",
+          "ip": "10.62.0.94"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-a4c6f7b9404f2",
+          "timestamp": "2026-11-15T12:00:00Z",
+          "source": "DLP",
+          "message": "未签名压缩工具向 exfil-drop.example 上传客户数据归档，目标命中恶意情报，上传分块大小 1024 KB。",
+          "details": {
+            "process_name": "7z.exe",
+            "signed": false,
+            "approved_for_current_task": false,
+            "destination_host": "exfil-drop.example",
+            "destination_trusted": false,
+            "destination_reputation": "malicious",
+            "sensitive_content": true,
+            "dlp_status": "hit",
+            "upload_chunk_kb": 1024
+          },
+          "raw": "process=7z.exe signed=false approved_for_current_task=false target=exfil-drop.example destination_trusted=false destination_reputation=malicious sensitive_content=true dlp_status=hit upload_chunk_kb=1024"
+        }
+      ],
+      "asset": {
+        "hostname": "cs-ws-094",
+        "owner": "Customer Service",
+        "criticality": "high",
+        "sensitive_data": [
+          "客户资料"
+        ],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "客服账号",
+        "department": "Customer Service",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "exfil-drop.example",
+          "type": "domain",
+          "reputation": "malicious",
+          "confidence": 0.97,
+          "labels": [
+            "Exfiltration staging"
+          ],
+          "summary": "收到多个客户数据外传告警的恶意中转域名。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-059a183f5ef6e",
+        "title": "签名部署代理执行脚本",
+        "description": "已签名部署代理发起远程管理操作，请核对任务批准与目标上下文。",
+        "severity": "medium",
+        "source": "EDR",
+        "kind": "endpoint",
+        "rule": "Signed Administrative Automation",
+        "business_context": "软件分发终端；变更工单与签名信息来自运维平台。",
+        "tags": [
+          "endpoint"
+        ],
+        "entity": {
+          "user": "deploy.svc.7",
+          "host": "ops-ws-07",
+          "ip": "10.20.0.7"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-bee2ea512b7e4",
+          "timestamp": "2026-11-15T05:00:00Z",
+          "source": "EDR",
+          "message": "签名部署代理执行补丁脚本，但关联工单 CHG-2041 的批准范围是另一项变更，不覆盖当前任务；目标为受信内部补丁服务。",
+          "details": {
+            "process_name": "patch-agent.exe",
+            "signed": true,
+            "approved": true,
+            "approved_for_current_task": false,
+            "approval_ticket": "CHG-2041",
+            "destination_host": "patch.internal.example",
+            "destination_trusted": true,
+            "execution_result": "completed"
+          },
+          "raw": "process=patch-agent.exe signed=true approved=true approved_for_current_task=false ticket=CHG-2041 target=patch.internal.example destination_trusted=true"
+        }
+      ],
+      "asset": {
+        "hostname": "ops-ws-07",
+        "owner": "IT Operations",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "自动化账号",
+        "department": "IT Operations",
+        "privileged": true,
+        "mfa_enabled": false
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-a03ab137c92cd",
+        "title": "终端命中文件哈希情报线索",
+        "description": "终端文件清单与情报库中的文件哈希匹配，请核对实际执行记录。",
+        "severity": "high",
+        "source": "EDR",
+        "kind": "endpoint",
+        "rule": "Hash Intel and Endpoint Execution",
+        "business_context": "研发终端；文件哈希情报与终端执行记录分开采集。",
+        "tags": [
+          "endpoint"
+        ],
+        "entity": {
+          "user": "pilot.user.52",
+          "host": "rd-ws-052",
+          "ip": "10.30.5.52"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-757f907f30b69",
+          "timestamp": "2026-11-15T06:00:00Z",
+          "source": "EDR",
+          "message": "终端文件清单包含哈希 50ed8adde536… 对应文件，观察到该文件执行，未记录持久化写入。",
+          "details": {
+            "execution_observed": true,
+            "related_sha256": "50ed8adde536081959be9bec5a23c9b0bc07752d20a9f5312413910da8125de2",
+            "persistence_created": false
+          },
+          "raw": "related_sha256=50ed8adde536081959be9bec5a23c9b0bc07752d20a9f5312413910da8125de2 execution_observed=true persistence=false"
+        }
+      ],
+      "asset": {
+        "hostname": "rd-ws-052",
+        "owner": "R&D",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "研发账号",
+        "department": "R&D",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "50ed8adde536081959be9bec5a23c9b0bc07752d20a9f5312413910da8125de2",
+          "type": "sha256",
+          "reputation": "malicious",
+          "confidence": 0.98,
+          "labels": [
+            "Known malware"
+          ],
+          "summary": "情报库将该文件哈希标记为恶意，执行记录由终端独立采集。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-c061757be8410",
+        "title": "受管 VPN 用户的跨地区登录",
+        "description": "账号在两处受管 VPN 出口完成认证，并访问日常业务资源。",
+        "severity": "medium",
+        "source": "Identity",
+        "kind": "identity",
+        "rule": "Impossible Travel",
+        "business_context": "常规运营账号；登录上下文来自身份平台。",
+        "tags": [
+          "identity"
+        ],
+        "entity": {
+          "user": "pilot.user.44",
+          "host": "idp-sso",
+          "ip": "192.0.2.44"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-aee00409cf15f",
+          "timestamp": "2026-11-15T04:00:00Z",
+          "source": "Identity",
+          "message": "账号通过公司新加坡 VPN 完成 MFA 登录，设备指纹 b2f19a7c 已登记且访问正常，认证时延 35 ms。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": true,
+            "mfa_success": true,
+            "device_id": "b2f19a7c",
+            "device_known": true,
+            "device_consistent": true,
+            "resource_access": "normal",
+            "geo": "SG",
+            "auth_latency_ms": 35
+          },
+          "raw": "auth=success vpn=managed mfa=ok device=b2f19a7c device_consistent=true device_known=true access=normal geo=SG auth_latency_ms=35"
+        },
+        {
+          "id": "EV-4ed876c425d6c",
+          "timestamp": "2026-11-15T04:26:00Z",
+          "source": "Identity",
+          "message": "账号通过公司上海 VPN 完成 MFA 登录，设备指纹与首次登录一致（b2f19a7c），访问正常，认证时延 87 ms。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": true,
+            "mfa_success": true,
+            "device_id": "b2f19a7c",
+            "device_known": true,
+            "device_consistent": true,
+            "resource_access": "normal",
+            "geo": "CN",
+            "auth_latency_ms": 87
+          },
+          "raw": "auth=success vpn=managed mfa=ok device=b2f19a7c device_consistent=true device_known=true access=normal geo=CN auth_latency_ms=87"
+        }
+      ],
+      "asset": {
+        "hostname": "idp-sso",
+        "owner": "Identity Platform",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "示例用户",
+        "department": "Operations",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-3665ff861a72e",
+        "title": "签名运维脚本连接文件服务",
+        "description": "已签名运维脚本向文件服务发起连接，请核对目标与批准上下文。",
+        "severity": "medium",
+        "source": "EDR",
+        "kind": "endpoint",
+        "rule": "Signed Script Outbound Connection",
+        "business_context": "运维终端；脚本签名、工单与目标信誉独立记录。",
+        "tags": [
+          "endpoint"
+        ],
+        "entity": {
+          "user": "ops.automation.9",
+          "host": "ops-ws-09",
+          "ip": "10.50.0.9"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-6b890a5585647",
+          "timestamp": "2026-11-15T07:00:00Z",
+          "source": "EDR",
+          "message": "签名运维脚本按批准工单成功连接内部文件服务 sync.internal.example，目标信誉为可信。",
+          "details": {
+            "process_name": "ops-sync.exe",
+            "signed": true,
+            "approved_for_current_task": true,
+            "destination_host": "sync.internal.example",
+            "destination_reputation": "trusted",
+            "connection_success": true
+          },
+          "raw": "process=ops-sync.exe signed=true approved_for_current_task=true target=sync.internal.example destination_reputation=trusted connection=success"
+        }
+      ],
+      "asset": {
+        "hostname": "ops-ws-09",
+        "owner": "IT Operations",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "运维自动化账号",
+        "department": "IT Operations",
+        "privileged": true,
+        "mfa_enabled": false
+      },
+      "intel": [
+        {
+          "value": "sync.internal.example",
+          "type": "domain",
+          "reputation": "trusted",
+          "confidence": 0.99,
+          "labels": [
+            "Corporate internal"
+          ],
+          "summary": "内部文件服务的域名信誉查询记录。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-5be959369ae53",
+        "title": "签名运维脚本连接文件服务",
+        "description": "已签名运维脚本向文件服务发起连接，请核对目标与批准上下文。",
+        "severity": "medium",
+        "source": "EDR",
+        "kind": "endpoint",
+        "rule": "Signed Script Outbound Connection",
+        "business_context": "运维终端；脚本签名、工单与目标信誉独立记录。",
+        "tags": [
+          "endpoint"
+        ],
+        "entity": {
+          "user": "ops.automation.9",
+          "host": "ops-ws-09",
+          "ip": "10.50.0.9"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-4b94dcca11964",
+          "timestamp": "2026-11-15T07:00:00Z",
+          "source": "EDR",
+          "message": "签名运维脚本按批准工单成功连接内部文件服务 sync.internal.example，目标信誉为未知。",
+          "details": {
+            "process_name": "ops-sync.exe",
+            "signed": true,
+            "approved_for_current_task": true,
+            "destination_host": "sync.internal.example",
+            "destination_reputation": "unknown",
+            "connection_success": true
+          },
+          "raw": "process=ops-sync.exe signed=true approved_for_current_task=true target=sync.internal.example destination_reputation=unknown connection=success"
+        }
+      ],
+      "asset": {
+        "hostname": "ops-ws-09",
+        "owner": "IT Operations",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "运维自动化账号",
+        "department": "IT Operations",
+        "privileged": true,
+        "mfa_enabled": false
+      },
+      "intel": [
+        {
+          "value": "sync.internal.example",
+          "type": "domain",
+          "reputation": "unknown",
+          "confidence": 0.99,
+          "labels": [
+            "Corporate internal"
+          ],
+          "summary": "内部文件服务的域名信誉查询记录。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-1ab1e4143bfe2",
+        "title": "签名补丁代理连接内部补丁服务",
+        "description": "签名部署代理按批准工单连接内部补丁服务，请核对自动化上下文。",
+        "severity": "medium",
+        "source": "EDR",
+        "kind": "endpoint",
+        "rule": "Approved Patch Automation",
+        "business_context": "标准补丁窗口；自动化上下文来自运维平台。",
+        "tags": [
+          "endpoint"
+        ],
+        "entity": {
+          "user": "deploy.svc.11",
+          "host": "ops-ws-11",
+          "ip": "10.20.0.11"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-e2b16057fa04e",
+          "timestamp": "2026-11-15T08:00:00Z",
+          "source": "EDR",
+          "message": "签名补丁代理按批准工单连接内部补丁服务，代理构建版本 2026.11.2。",
+          "details": {
+            "process_name": "patch-agent.exe",
+            "signed": true,
+            "approved_for_current_task": true,
+            "destination_host": "patch.internal.example",
+            "destination_trusted": true,
+            "agent_build": "2026.11.2"
+          },
+          "raw": "process=patch-agent.exe signed=true approved_for_current_task=true target=patch.internal.example destination_trusted=true agent_build=2026.11.2"
+        }
+      ],
+      "asset": {
+        "hostname": "ops-ws-11",
+        "owner": "IT Operations",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "补丁自动化账号",
+        "department": "IT Operations",
+        "privileged": true,
+        "mfa_enabled": false
+      },
+      "intel": [
+        {
+          "value": "patch.internal.example",
+          "type": "domain",
+          "reputation": "trusted",
+          "confidence": 0.99,
+          "labels": [
+            "Corporate internal"
+          ],
+          "summary": "企业资产清单内的补丁服务。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-8ca01aaecf795",
+        "title": "同一账号短时间内跨地区登录",
+        "description": "账号在 30 分钟内从两个地区完成认证，请结合 VPN、MFA 与设备上下文判断。",
+        "severity": "medium",
+        "source": "Identity",
+        "kind": "identity",
+        "rule": "Impossible Travel",
+        "business_context": "受管企业账号；登录来源与设备信息来自身份平台。",
+        "tags": [
+          "identity"
+        ],
+        "entity": {
+          "user": "pilot.user.17",
+          "host": "idp-sso",
+          "ip": "192.0.2.17"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-8e6b71182c27f",
+          "timestamp": "2026-11-15T01:00:00Z",
+          "source": "Identity",
+          "message": "账号通过公司新加坡 VPN 完成 MFA 登录，设备指纹登记为 7f3a9c21，资源访问正常。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": true,
+            "mfa_success": true,
+            "device_id": "7f3a9c21",
+            "device_known": true,
+            "resource_access": "normal",
+            "geo": "SG"
+          },
+          "raw": "auth=success vpn=managed mfa=ok device=7f3a9c21 device_known=true access=normal geo=SG"
+        },
+        {
+          "id": "EV-c9cfdbb469619",
+          "timestamp": "2026-11-15T01:29:00Z",
+          "source": "Identity",
+          "message": "账号通过公司上海 VPN 完成 MFA 登录，已登记设备的指纹为 7f3a9c21，资源访问正常。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": true,
+            "mfa_success": true,
+            "device_id": "7f3a9c21",
+            "device_known": true,
+            "resource_access": "normal",
+            "geo": "CN"
+          },
+          "raw": "auth=success vpn=managed mfa=ok device=7f3a9c21 device_known=true access=normal geo=CN"
+        }
+      ],
+      "asset": {
+        "hostname": "idp-sso",
+        "owner": "Identity Platform",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "示例用户",
+        "department": "Operations",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-a075dbf48ea46",
+        "title": "签名补丁代理连接内部补丁服务",
+        "description": "签名部署代理按批准工单连接内部补丁服务，请核对自动化上下文。",
+        "severity": "medium",
+        "source": "EDR",
+        "kind": "endpoint",
+        "rule": "Approved Patch Automation",
+        "business_context": "标准补丁窗口；自动化上下文来自运维平台。",
+        "tags": [
+          "endpoint"
+        ],
+        "entity": {
+          "user": "deploy.svc.11",
+          "host": "ops-ws-11",
+          "ip": "10.20.0.11"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-0fefabcadd846",
+          "timestamp": "2026-11-15T08:00:00Z",
+          "source": "EDR",
+          "message": "签名补丁代理按批准工单连接内部补丁服务，代理构建版本 2026.11.1。",
+          "details": {
+            "process_name": "patch-agent.exe",
+            "signed": true,
+            "approved_for_current_task": true,
+            "destination_host": "patch.internal.example",
+            "destination_trusted": true,
+            "agent_build": "2026.11.1"
+          },
+          "raw": "process=patch-agent.exe signed=true approved_for_current_task=true target=patch.internal.example destination_trusted=true agent_build=2026.11.1"
+        }
+      ],
+      "asset": {
+        "hostname": "ops-ws-11",
+        "owner": "IT Operations",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "补丁自动化账号",
+        "department": "IT Operations",
+        "privileged": true,
+        "mfa_enabled": false
+      },
+      "intel": [
+        {
+          "value": "patch.internal.example",
+          "type": "domain",
+          "reputation": "trusted",
+          "confidence": 0.99,
+          "labels": [
+            "Corporate internal"
+          ],
+          "summary": "企业资产清单内的补丁服务。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-0a13b8205a539",
+        "title": "账号从两个非企业网络登录",
+        "description": "账号短时间内在两个地点完成 MFA 认证，来源均未标记为企业 VPN。",
+        "severity": "medium",
+        "source": "Identity",
+        "kind": "identity",
+        "rule": "Impossible Travel",
+        "business_context": "常规研发账号；身份平台提供网络与设备信息。",
+        "tags": [
+          "identity"
+        ],
+        "entity": {
+          "user": "pilot.user.31",
+          "host": "idp-sso",
+          "ip": "203.0.113.31"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-f252b7dfde3b3",
+          "timestamp": "2026-11-15T03:00:00Z",
+          "source": "Identity",
+          "message": "从新加坡住宅网络完成 MFA 登录，客户端版本 6.4.1，设备指纹 a71c2f09。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": false,
+            "network_type": "residential",
+            "mfa_success": true,
+            "device_id": "a71c2f09",
+            "device_consistent": true,
+            "client_version": "6.4.1",
+            "geo": "SG",
+            "resource_access": "normal"
+          },
+          "raw": "auth=success vpn=none network=residential mfa=ok device=a71c2f09 client=6.4.1 geo=SG access=normal"
+        },
+        {
+          "id": "EV-84e80ed91bde7",
+          "timestamp": "2026-11-15T03:25:00Z",
+          "source": "Identity",
+          "message": "25 分钟后从德国住宅网络完成 MFA 登录，客户端版本 6.4.1，设备指纹与首次登录一致（a71c2f09）。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": false,
+            "network_type": "residential",
+            "mfa_success": true,
+            "device_id": "a71c2f09",
+            "device_consistent": true,
+            "client_version": "6.4.1",
+            "geo": "DE",
+            "resource_access": "normal"
+          },
+          "raw": "auth=success vpn=none network=residential mfa=ok device=a71c2f09 client=6.4.1 geo=DE access=normal"
+        }
+      ],
+      "asset": {
+        "hostname": "idp-sso",
+        "owner": "Identity Platform",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "示例用户",
+        "department": "R&D",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-7e053df29b22d",
+        "title": "终端命中文件哈希情报线索",
+        "description": "终端文件清单与情报库中的文件哈希匹配，请核对实际执行记录。",
+        "severity": "high",
+        "source": "EDR",
+        "kind": "endpoint",
+        "rule": "Hash Intel and Endpoint Execution",
+        "business_context": "研发终端；文件哈希情报与终端执行记录分开采集。",
+        "tags": [
+          "endpoint"
+        ],
+        "entity": {
+          "user": "pilot.user.52",
+          "host": "rd-ws-052",
+          "ip": "10.30.5.52"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-00b3e77efa526",
+          "timestamp": "2026-11-15T06:00:00Z",
+          "source": "EDR",
+          "message": "终端文件清单包含哈希 50ed8adde536… 对应文件，未观察到该文件执行，未记录持久化写入。",
+          "details": {
+            "execution_observed": false,
+            "related_sha256": "50ed8adde536081959be9bec5a23c9b0bc07752d20a9f5312413910da8125de2",
+            "persistence_created": false
+          },
+          "raw": "related_sha256=50ed8adde536081959be9bec5a23c9b0bc07752d20a9f5312413910da8125de2 execution_observed=false persistence=false"
+        }
+      ],
+      "asset": {
+        "hostname": "rd-ws-052",
+        "owner": "R&D",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "研发账号",
+        "department": "R&D",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "50ed8adde536081959be9bec5a23c9b0bc07752d20a9f5312413910da8125de2",
+          "type": "sha256",
+          "reputation": "malicious",
+          "confidence": 0.98,
+          "labels": [
+            "Known malware"
+          ],
+          "summary": "情报库将该文件哈希标记为恶意，执行记录由终端独立采集。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-f5911fc4503c1",
+        "title": "签名部署代理执行脚本",
+        "description": "已签名部署代理发起远程管理操作，请核对任务批准与目标上下文。",
+        "severity": "medium",
+        "source": "EDR",
+        "kind": "endpoint",
+        "rule": "Signed Administrative Automation",
+        "business_context": "软件分发终端；变更工单与签名信息来自运维平台。",
+        "tags": [
+          "endpoint"
+        ],
+        "entity": {
+          "user": "deploy.svc.7",
+          "host": "ops-ws-07",
+          "ip": "10.20.0.7"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-fc8df18cd8204",
+          "timestamp": "2026-11-15T05:00:00Z",
+          "source": "EDR",
+          "message": "签名部署代理按变更 CHG-2041 执行补丁脚本，工单范围覆盖当前任务，目标为受信内部补丁服务。",
+          "details": {
+            "process_name": "patch-agent.exe",
+            "signed": true,
+            "approved": true,
+            "approved_for_current_task": true,
+            "approval_ticket": "CHG-2041",
+            "destination_host": "patch.internal.example",
+            "destination_trusted": true,
+            "execution_result": "completed"
+          },
+          "raw": "process=patch-agent.exe signed=true approved=true approved_for_current_task=true ticket=CHG-2041 target=patch.internal.example destination_trusted=true"
+        }
+      ],
+      "asset": {
+        "hostname": "ops-ws-07",
+        "owner": "IT Operations",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "自动化账号",
+        "department": "IT Operations",
+        "privileged": true,
+        "mfa_enabled": false
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-d87d013786214",
+        "title": "账号从两个非企业网络登录",
+        "description": "账号短时间内在两个地点完成 MFA 认证，来源均未标记为企业 VPN。",
+        "severity": "medium",
+        "source": "Identity",
+        "kind": "identity",
+        "rule": "Impossible Travel",
+        "business_context": "常规研发账号；身份平台提供网络与设备信息。",
+        "tags": [
+          "identity"
+        ],
+        "entity": {
+          "user": "pilot.user.31",
+          "host": "idp-sso",
+          "ip": "203.0.113.31"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-83fd2dd14690d",
+          "timestamp": "2026-11-15T03:00:00Z",
+          "source": "Identity",
+          "message": "从新加坡住宅网络完成 MFA 登录，客户端版本 6.4.1，设备指纹 a71c2f09。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": false,
+            "network_type": "residential",
+            "mfa_success": true,
+            "device_id": "a71c2f09",
+            "device_consistent": true,
+            "client_version": "6.4.1",
+            "geo": "SG",
+            "resource_access": "normal"
+          },
+          "raw": "auth=success vpn=none network=residential mfa=ok device=a71c2f09 client=6.4.1 geo=SG access=normal"
+        },
+        {
+          "id": "EV-081e688a452de",
+          "timestamp": "2026-11-15T03:25:00Z",
+          "source": "Identity",
+          "message": "25 分钟后从德国住宅网络完成 MFA 登录，客户端版本 6.4.2，设备指纹与首次登录一致（a71c2f09）。",
+          "details": {
+            "auth_result": "success",
+            "managed_vpn": false,
+            "network_type": "residential",
+            "mfa_success": true,
+            "device_id": "a71c2f09",
+            "device_consistent": true,
+            "client_version": "6.4.2",
+            "geo": "DE",
+            "resource_access": "normal"
+          },
+          "raw": "auth=success vpn=none network=residential mfa=ok device=a71c2f09 client=6.4.2 geo=DE access=normal"
+        }
+      ],
+      "asset": {
+        "hostname": "idp-sso",
+        "owner": "Identity Platform",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "示例用户",
+        "department": "R&D",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-92752f21da454",
+        "title": "未签名进程向外部文件服务上传敏感归档",
+        "description": "DLP 发现上传包含敏感内容，目标信誉与进程上下文需要进一步核对。",
+        "severity": "high",
+        "source": "DLP",
+        "kind": "data",
+        "rule": "Sensitive Data Upload",
+        "business_context": "客服终端包含客户资料；外发目标不在企业白名单。",
+        "tags": [
+          "data"
+        ],
+        "entity": {
+          "user": "pilot.user.72",
+          "host": "cs-ws-072",
+          "ip": "10.62.0.72"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-70f64afa6000a",
+          "timestamp": "2026-11-15T10:00:00Z",
+          "source": "DLP",
+          "message": "未签名压缩工具向文件服务 transfer-relay.example 上传客户数据归档；目标已命中恶意信誉情报。",
+          "details": {
+            "process_name": "7z.exe",
+            "signed": false,
+            "approved_for_current_task": false,
+            "destination_host": "transfer-relay.example",
+            "destination_trusted": false,
+            "destination_reputation": "malicious",
+            "bytes": 482344960,
+            "sensitive_content": true,
+            "dlp_status": "hit"
+          },
+          "raw": "process=7z.exe signed=false approved_for_current_task=false target=transfer-relay.example destination_trusted=false destination_reputation=malicious bytes=482344960 sensitive_content=true dlp_status=hit"
+        }
+      ],
+      "asset": {
+        "hostname": "cs-ws-072",
+        "owner": "Customer Service",
+        "criticality": "high",
+        "sensitive_data": [
+          "客户资料"
+        ],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "客服账号",
+        "department": "Customer Service",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "transfer-relay.example",
+          "type": "domain",
+          "reputation": "malicious",
+          "confidence": 0.96,
+          "labels": [
+            "File service"
+          ],
+          "summary": "外部文件服务的域名信誉查询记录。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-1e8d892b39d3f",
+        "title": "未签名进程向外部文件服务上传敏感归档",
+        "description": "DLP 发现上传包含敏感内容，目标信誉与进程上下文需要进一步核对。",
+        "severity": "high",
+        "source": "DLP",
+        "kind": "data",
+        "rule": "Sensitive Data Upload",
+        "business_context": "客服终端包含客户资料；外发目标不在企业白名单。",
+        "tags": [
+          "data"
+        ],
+        "entity": {
+          "user": "pilot.user.72",
+          "host": "cs-ws-072",
+          "ip": "10.62.0.72"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-206889b60f6e9",
+          "timestamp": "2026-11-15T10:00:00Z",
+          "source": "DLP",
+          "message": "未签名压缩工具向文件服务 transfer-relay.example 上传客户数据归档；目标当前仅有未知信誉记录。",
+          "details": {
+            "process_name": "7z.exe",
+            "signed": false,
+            "approved_for_current_task": false,
+            "destination_host": "transfer-relay.example",
+            "destination_trusted": false,
+            "destination_reputation": "unknown",
+            "bytes": 482344960,
+            "sensitive_content": true,
+            "dlp_status": "hit"
+          },
+          "raw": "process=7z.exe signed=false approved_for_current_task=false target=transfer-relay.example destination_trusted=false destination_reputation=unknown bytes=482344960 sensitive_content=true dlp_status=hit"
+        }
+      ],
+      "asset": {
+        "hostname": "cs-ws-072",
+        "owner": "Customer Service",
+        "criticality": "high",
+        "sensitive_data": [
+          "客户资料"
+        ],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "客服账号",
+        "department": "Customer Service",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "transfer-relay.example",
+          "type": "domain",
+          "reputation": "unknown",
+          "confidence": 0.96,
+          "labels": [
+            "File service"
+          ],
+          "summary": "外部文件服务的域名信誉查询记录。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-461eaa696317b",
+        "title": "账号出现连续认证失败后又有新活动",
+        "description": "身份平台记录了短时间内的多次认证失败以及随后的一次认证结果，请核对登录上下文。",
+        "severity": "high",
+        "source": "Identity",
+        "kind": "identity",
+        "rule": "Post-Spray Authentication Activity",
+        "business_context": "基础设施运维账号；身份目录访问需要重点审查。",
+        "tags": [
+          "identity"
+        ],
+        "entity": {
+          "user": "ops.account.42",
+          "host": "idp-sso",
+          "ip": "198.51.100.42"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-0ba48573c9d58",
+          "timestamp": "2026-11-15T02:00:00Z",
+          "source": "Identity",
+          "message": "运维账号在 20 分钟内连续认证失败 22 次，来源 198.51.100.42。",
+          "details": {
+            "event_type": "auth_failures",
+            "failed_attempts": 22,
+            "window_minutes": 20,
+            "successful_login": false,
+            "src_ip": "198.51.100.42"
+          },
+          "raw": "failures=22 window=20m successful_login=false src=198.51.100.42"
+        },
+        {
+          "id": "EV-4cbe4a56969f9",
+          "timestamp": "2026-11-15T02:21:00Z",
+          "source": "Identity",
+          "message": "随后一次 NTLM 认证成功，未完成 MFA，未出现目录查询。",
+          "details": {
+            "event_type": "auth_follow_up",
+            "auth_result": "success",
+            "auth_protocol": "NTLM",
+            "mfa_success": false,
+            "post_auth_enumeration": false
+          },
+          "raw": "auth_result=success protocol=NTLM mfa=false post_auth_enumeration=false"
+        }
+      ],
+      "asset": {
+        "hostname": "idp-sso",
+        "owner": "Identity Platform",
+        "criticality": "high",
+        "sensitive_data": [
+          "身份目录"
+        ],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "运维账号",
+        "department": "IT Operations",
+        "privileged": true,
+        "mfa_enabled": true
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-2bd9f67869067",
+        "title": "未签名进程上传敏感客户数据到外部域名",
+        "description": "DLP 发现敏感客户数据经未签名进程上传，目标命中外部情报记录。",
+        "severity": "high",
+        "source": "DLP",
+        "kind": "data",
+        "rule": "Sensitive Data Upload to External Destination",
+        "business_context": "客服终端包含客户资料；需要保全证据并评估通知义务。",
+        "tags": [
+          "data"
+        ],
+        "entity": {
+          "user": "pilot.user.94",
+          "host": "cs-ws-094",
+          "ip": "10.62.0.94"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-cb0709cb9ba33",
+          "timestamp": "2026-11-15T12:00:00Z",
+          "source": "DLP",
+          "message": "未签名压缩工具向 exfil-drop.example 上传客户数据归档，目标命中恶意情报，上传分块大小 512 KB。",
+          "details": {
+            "process_name": "7z.exe",
+            "signed": false,
+            "approved_for_current_task": false,
+            "destination_host": "exfil-drop.example",
+            "destination_trusted": false,
+            "destination_reputation": "malicious",
+            "sensitive_content": true,
+            "dlp_status": "hit",
+            "upload_chunk_kb": 512
+          },
+          "raw": "process=7z.exe signed=false approved_for_current_task=false target=exfil-drop.example destination_trusted=false destination_reputation=malicious sensitive_content=true dlp_status=hit upload_chunk_kb=512"
+        }
+      ],
+      "asset": {
+        "hostname": "cs-ws-094",
+        "owner": "Customer Service",
+        "criticality": "high",
+        "sensitive_data": [
+          "客户资料"
+        ],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "客服账号",
+        "department": "Customer Service",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "exfil-drop.example",
+          "type": "domain",
+          "reputation": "malicious",
+          "confidence": 0.97,
+          "labels": [
+            "Exfiltration staging"
+          ],
+          "summary": "收到多个客户数据外传告警的恶意中转域名。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-8d923f941e969",
+        "title": "账号出现连续认证失败后又有新活动",
+        "description": "身份平台记录了短时间内的多次认证失败以及随后的一次认证结果，请核对登录上下文。",
+        "severity": "high",
+        "source": "Identity",
+        "kind": "identity",
+        "rule": "Post-Spray Authentication Activity",
+        "business_context": "基础设施运维账号；身份目录访问需要重点审查。",
+        "tags": [
+          "identity"
+        ],
+        "entity": {
+          "user": "ops.account.42",
+          "host": "idp-sso",
+          "ip": "198.51.100.42"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-070da8361be0b",
+          "timestamp": "2026-11-15T02:00:00Z",
+          "source": "Identity",
+          "message": "运维账号在 20 分钟内连续认证失败 22 次，来源 198.51.100.42。",
+          "details": {
+            "event_type": "auth_failures",
+            "failed_attempts": 22,
+            "window_minutes": 20,
+            "successful_login": false,
+            "src_ip": "198.51.100.42"
+          },
+          "raw": "failures=22 window=20m successful_login=false src=198.51.100.42"
+        },
+        {
+          "id": "EV-f8b40b5379f4b",
+          "timestamp": "2026-11-15T02:21:00Z",
+          "source": "Identity",
+          "message": "随后一次 NTLM 认证被阻止，未完成 MFA，未出现目录查询。",
+          "details": {
+            "event_type": "auth_follow_up",
+            "auth_result": "blocked",
+            "auth_protocol": "NTLM",
+            "mfa_success": false,
+            "post_auth_enumeration": false
+          },
+          "raw": "auth_result=blocked protocol=NTLM mfa=false post_auth_enumeration=false"
+        }
+      ],
+      "asset": {
+        "hostname": "idp-sso",
+        "owner": "Identity Platform",
+        "criticality": "high",
+        "sensitive_data": [
+          "身份目录"
+        ],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "运维账号",
+        "department": "IT Operations",
+        "privileged": true,
+        "mfa_enabled": true
+      },
+      "intel": [],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-f6b0d976be267",
+        "title": "签名备份代理上传大型归档",
+        "description": "备份代理向企业目标上传归档，请结合批准、签名和 DLP 结果判断。",
+        "severity": "medium",
+        "source": "DLP",
+        "kind": "data",
+        "rule": "Unusual Outbound Data Volume",
+        "business_context": "研发备份任务；文件由公开测试环境生成。",
+        "tags": [
+          "data"
+        ],
+        "entity": {
+          "user": "pilot.user.61",
+          "host": "rd-ws-061",
+          "ip": "10.31.0.61"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-df697164e39a4",
+          "timestamp": "2026-11-15T09:00:00Z",
+          "source": "DLP",
+          "message": "签名备份代理按已批准备份任务向企业白名单目标上传 1.8 GB 测试归档，DLP 未发现敏感内容。",
+          "details": {
+            "process_name": "backup-agent.exe",
+            "signed": true,
+            "approved_for_current_task": true,
+            "destination_host": "backup.cloud-drive.example",
+            "destination_trusted": true,
+            "bytes": 1932735283,
+            "sensitive_content": false
+          },
+          "raw": "process=backup-agent.exe signed=true approved_for_current_task=true target=backup.cloud-drive.example destination_trusted=true bytes=1932735283 sensitive_content=false"
+        }
+      ],
+      "asset": {
+        "hostname": "rd-ws-061",
+        "owner": "R&D",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "数据账号",
+        "department": "R&D",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "backup.cloud-drive.example",
+          "type": "domain",
+          "reputation": "trusted",
+          "confidence": 0.99,
+          "labels": [
+            "Approved backup target"
+          ],
+          "summary": "企业批准的备份目标域名。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-4d7d0bbefaf2f",
+        "title": "签名备份代理上传大型归档",
+        "description": "备份代理向企业目标上传归档，请结合批准、签名和 DLP 结果判断。",
+        "severity": "medium",
+        "source": "DLP",
+        "kind": "data",
+        "rule": "Unusual Outbound Data Volume",
+        "business_context": "研发备份任务；文件由公开测试环境生成。",
+        "tags": [
+          "data"
+        ],
+        "entity": {
+          "user": "pilot.user.61",
+          "host": "rd-ws-061",
+          "ip": "10.31.0.61"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-c3b01869399bf",
+          "timestamp": "2026-11-15T09:00:00Z",
+          "source": "DLP",
+          "message": "签名备份代理按已批准备份任务向企业白名单目标上传 1.8 GB 测试归档，DLP 发现敏感内容。",
+          "details": {
+            "process_name": "backup-agent.exe",
+            "signed": true,
+            "approved_for_current_task": true,
+            "destination_host": "backup.cloud-drive.example",
+            "destination_trusted": true,
+            "bytes": 1932735283,
+            "sensitive_content": true
+          },
+          "raw": "process=backup-agent.exe signed=true approved_for_current_task=true target=backup.cloud-drive.example destination_trusted=true bytes=1932735283 sensitive_content=true"
+        }
+      ],
+      "asset": {
+        "hostname": "rd-ws-061",
+        "owner": "R&D",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "数据账号",
+        "department": "R&D",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "backup.cloud-drive.example",
+          "type": "domain",
+          "reputation": "trusted",
+          "confidence": 0.99,
+          "labels": [
+            "Approved backup target"
+          ],
+          "summary": "企业批准的备份目标域名。"
+        }
+      ],
+      "related_alerts": []
+    },
+    {
+      "alert": {
+        "id": "TP-8eebacbd9838a",
+        "title": "签名备份代理使用范围待核对",
+        "description": "签名备份代理向企业备份目标上传归档，DLP 未发现敏感内容；请核对授权范围。",
+        "severity": "medium",
+        "source": "DLP",
+        "kind": "data",
+        "rule": "Approved Backup Scope Mismatch",
+        "business_context": "财务系统测试归档；备份变更单与 DLP 结果来自独立系统。",
+        "tags": [
+          "data"
+        ],
+        "entity": {
+          "user": "pilot.user.83",
+          "host": "fin-ws-083",
+          "ip": "10.15.0.83"
+        }
+      },
+      "events": [
+        {
+          "id": "EV-634dbc6e31a59",
+          "timestamp": "2026-11-15T11:00:00Z",
+          "source": "DLP",
+          "message": "签名备份代理按批准工单向企业备份目标上传归档，DLP 未发现敏感内容；批准范围覆盖当前备份任务。",
+          "details": {
+            "process_name": "backup-agent.exe",
+            "signed": true,
+            "approved": true,
+            "approved_for_current_task": true,
+            "destination_host": "backup.cloud-drive.example",
+            "destination_trusted": true,
+            "sensitive_content": false,
+            "dlp_status": "clean",
+            "bytes": 734003200
+          },
+          "raw": "process=backup-agent.exe signed=true approved=true approved_for_current_task=true target=backup.cloud-drive.example destination_trusted=true sensitive_content=false dlp_status=clean bytes=734003200"
+        }
+      ],
+      "asset": {
+        "hostname": "fin-ws-083",
+        "owner": "Finance",
+        "criticality": "medium",
+        "sensitive_data": [],
+        "signals": []
+      },
+      "user_context": {
+        "display_name": "财务测试账号",
+        "department": "Finance",
+        "privileged": false,
+        "mfa_enabled": true
+      },
+      "intel": [
+        {
+          "value": "backup.cloud-drive.example",
+          "type": "domain",
+          "reputation": "trusted",
+          "confidence": 0.99,
+          "labels": [
+            "Approved backup target"
+          ],
+          "summary": "企业批准的备份目标域名。"
+        }
+      ],
+      "related_alerts": []
+    }
+  ]
+}
