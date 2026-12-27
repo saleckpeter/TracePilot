@@ -33,4 +33,6 @@ jobs:
       - run: node --test
       - run: python scripts/build_contrastive_pairs.py --check
       - run: python scripts/verify_results.py
+      - run: python scripts/verify_deepseek_archive.py
+      - run: python scripts/run_boundary_diagnostics.py --all
       - run: python scripts/demo_replay.py

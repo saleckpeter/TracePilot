@@ -80,9 +80,10 @@ python3.13 -m venv .venv
 
 - **引用了没查到的事件。** 程序核对[工具调用和返回记录](python/tracepilot_agent/tool_context.py)，只有本次成功查询返回的编号才可引用。即使成功查到账号信息，报告也不能据此引用尚未查到的日志。
 - **手册里找不到答案。** 检索工具返回空列表时，报告必须说明知识缺口。此时引用手册编号会触发校验错误。
+- **查到了编号，却引用了其他领域的手册。** 系统会标出专用手册和告警领域的冲突。通用政策和同领域片段仍需人工判断是否支持结论。
 - **良性结论与日志冲突。** 程序用 [Pydantic](python/tracepilot_agent/schemas.py) 解析报告，再[核对结构化事实](python/tracepilot_agent/facts.py)。例如，报告将数据传输判为“正常备份”，但日志显示数据防泄漏（DLP）规则命中了敏感内容，程序就会标记冲突。
 
-如果报告可以解析，但存在上述问题，系统最多要求模型修正一次。问题仍在时，系统保留判定，将状态标记为 `needs_review`，交给分析师复核。
+如果报告可以解析，但存在上述问题，系统最多要求模型修正一次。问题仍在时，系统保留判定，将状态标记为 `needs_review`，交给分析师复核。原始日志中的明确反证，如 `signed=false` 或 `sensitive_content=true`，可以阻止良性判定。原始日志中的正向描述无法替代缺失的结构化证据。
 
 系统分别记录**分诊结论**（`verdict`）和**运行状态**（`status`）。例如，`malicious` 表示判定为恶意，`ok` 只表示程序检查通过。分析师仍需判断证据是否足以支持结论。
 
@@ -93,6 +94,20 @@ python3.13 -m venv .venv
 [查看接口与源码索引](docs/architecture.md) · [查看回放测试](python/tests/test_replay.py)
 
 ## 评测结果
+
+### 同一批告警，增加取证和手册检索后发生了什么？
+
+2026 年 12 月 25 日，在 [`9e4b46b`](https://github.com/saleckpeter/TracePilot/tree/9e4b46b1991217f2a4508c9ea7285c2cd1543f49) 上，使用 `deepseek-flash` 对 12 对合成告警各跑一轮。三组使用同一批 24 条输入，按构造者提供的**草案标签**统计一致数。
+
+| 模型能看到的信息 | 与草案一致 | 每对两条都一致 | 模型请求 |
+| --- | ---: | ---: | ---: |
+| 仅告警 | 12/24 | 2/12 | 24 |
+| 告警、事件和实体上下文 | 21/24 | 10/12 | 48 |
+| 以上证据加手册检索 | 24/24 | 12/12 | 54 |
+
+手册组多判对的 3 条都来自身份告警，其中两条属于同一对。**24/24 只描述这次单轮实验。** 这些样本参与过开发，标签没有经过独立盲审，不能外推生产准确率。这份历史记录早于当前的证据冲突和引用领域检查。
+
+共 126 次请求，195,245 个 Token，按实验当时的费率估算约 0.46921 元。可用 [逐条记录](evaluations/deepseek-2026-12-25.json) 和 [离线复算脚本](scripts/verify_deepseek_archive.py) 核对结果、用量与估算费用。[复现实验与标注要求](docs/experiments.md)
 
 ### 分类正确的报告，证据也可靠吗？
 
@@ -133,7 +148,7 @@ python3.13 -m venv .venv
 
 在 [Splunk Attack Data 导入示例](docs/import.md)中，转换脚本从 1,059 条 Windows 日志中筛选出同一服务的 3 条事件，组成一个可通过 FastAPI 导入的案例。
 
-这次调查保留了 3 份事件快照，报告也通过了程序校验。但其中一条手册引用讲的是账号响应，无法直接解释服务变更。复核时，分析师还要查明服务来源、变更审批和关联进程。
+这次历史调查保留了 3 份事件快照。旧版接受了一条讲账号响应的手册引用，无法直接解释服务变更。当前版本会对专用手册的领域错配发起一次纠错，未修正的报告进入人工复核。领域一致时，分析师仍要核实手册内容是否支持结论。
 
 该案例缺少独立标注，仅用于验证日志转换、接口导入和回放。仓库提供[转换脚本](scripts/prepare_attack_data.py)和[解析测试](python/tests/test_attack_data.py)，原始日志与导入结果保留在本地。
 
@@ -146,10 +161,12 @@ python -m pytest
 node --test
 python scripts/build_contrastive_pairs.py --check
 python scripts/verify_results.py
+python scripts/verify_deepseek_archive.py
+python scripts/run_boundary_diagnostics.py --all
 python scripts/demo_replay.py
 ```
 
-[持续集成](.github/workflows/ci.yml)依次运行 [Python 测试](python/tests)、[Node.js 测试](tests)、对照样本一致性检查、[离线评测复算](scripts/verify_results.py)和双服务回放测试。复算脚本会核对输入文件摘要并比较逐条结果，默认保留原有归档。
+[持续集成](.github/workflows/ci.yml)覆盖 [Python 测试](python/tests)、[Node.js 测试](tests)、对照样本一致性、[离线快照](scripts/verify_results.py)、历史实验复算、[边界诊断](evaluations/diagnostics/boundary-diagnostics.json)和双服务回放。另可运行[中断恢复与用量核对演练](docs/experiments.md)，无需模型密钥。
 
 ## 使用边界
 

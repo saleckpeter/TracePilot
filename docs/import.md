@@ -24,7 +24,9 @@ python scripts/prepare_attack_data.py --input data/windows-system.log --contains
 }
 ```
 
-## 观察记录
+## 历史观察记录
+
+下列记录来自旧版本。当前版本在校验引用编号的基础上，还会检查专用手册的领域。对终端告警引用身份手册会触发纠错，未修正则转交人工复核。
 
 2026-12-24 在本地使用上述摘要对应的文件复跑。解析 1,059 条 Windows 记录，筛选到 3 条相关事件，导入和调查均返回 HTTP 200。报告包含 3 个证据快照，离线判定为 `suspicious`，程序校验为 `ok`。
 

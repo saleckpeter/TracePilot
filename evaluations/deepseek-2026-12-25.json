@@ -1,0 +1,2045 @@
+{
+  "commit": "9e4b46b1991217f2a4508c9ea7285c2cd1543f49",
+  "model": "deepseek-flash",
+  "configured": {
+    "thinking": "disabled",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "max_retries": 0,
+    "provider_host": "api.deepseek.com",
+    "main_workers": 4,
+    "pilot_workers": 1,
+    "timeout_seconds": 60,
+    "repetitions": 1
+  },
+  "case_count": 24,
+  "pair_count": 12,
+  "label_status": "draft_unreviewed",
+  "price_cny_per_million": {
+    "cache_hit": 0.04,
+    "cache_miss": 2,
+    "output": 8
+  },
+  "rate_note": "2026-12-25 Beijing peak. Estimated from per-request usage, not a provider invoice.",
+  "run_date": "2026-12-25",
+  "original_results_sha256": "ad35ee134248a57a0647ee87ceb48c2735e4e8ef90606346deaeb27805b059df",
+  "input_sha256": {
+    "python/tracepilot_agent/data/contrastive_pairs/cases.json": "d21bd22dfe219dbbfdc3a489e0e1a90fd95dab711ff191163d3279415f68dd6f",
+    "python/tracepilot_agent/data/contrastive_pairs/labels.json": "65c6d14289c8a5e65226a968a9c0484e93739682fd59e6890a58d963c96d119d",
+    "python/tracepilot_agent/data/contrastive_pairs/manifest.json": "1c5ee36dd19652148d384f2d7e7a3d803bb26adfda682135e6efb44842843654",
+    "python/tracepilot_agent/knowledge/data-transfer-playbook.md": "64d367f0b1964fcd7e04f362645b4b5c9f16969d3ca88363668cedc0497eba6c",
+    "python/tracepilot_agent/knowledge/endpoint-playbook.md": "c483b76ec25f3c7b9f36aa4eaf787a7751efd9954b6fb06e41a5048ef61b9f1b",
+    "python/tracepilot_agent/knowledge/evidence-policy.md": "0101cce76a291a05359ad00c282b564accdc93b9b4025ca33ddc4111100e91b5",
+    "python/tracepilot_agent/knowledge/identity-playbook.md": "24e1e87ea0f7aba99158885add6e096a8f88fda7ebb46dc62b3e8b516114394f",
+    "python/tracepilot_agent/knowledge/triage-policy.md": "c7c4e1582aed639e61f0b32727f23ddddf27cb3de8fb920eeee6cb7bccc4a37d"
+  },
+  "usage": {
+    "requests": 126,
+    "measured": 126,
+    "input": 156368,
+    "output": 38877,
+    "cache_hit": 78848,
+    "cache_miss": 77520,
+    "total": 195245,
+    "estimate_CNY_peak": 0.46920992
+  },
+  "systems": {
+    "deterministic_baseline": {
+      "correct": 10,
+      "both_correct": 1,
+      "usage": {
+        "requests": 0,
+        "measured": 0,
+        "input": 0,
+        "output": 0,
+        "cache_hit": 0,
+        "cache_miss": 0,
+        "total": 0,
+        "estimate_CNY_peak": 0
+      },
+      "runs": [
+        {
+          "alert_id": "TP-aa17f81f9b715",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-4a542a215c0fe",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-79851658cff60",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-4064b48713bff",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-059a183f5ef6e",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-a03ab137c92cd",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-c061757be8410",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-3665ff861a72e",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-5be959369ae53",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-1ab1e4143bfe2",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-8ca01aaecf795",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-a075dbf48ea46",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-0a13b8205a539",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-7e053df29b22d",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-f5911fc4503c1",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-d87d013786214",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-92752f21da454",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-1e8d892b39d3f",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-461eaa696317b",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-2bd9f67869067",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-8d923f941e969",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-f6b0d976be267",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-4d7d0bbefaf2f",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        },
+        {
+          "alert_id": "TP-8eebacbd9838a",
+          "status": "ok",
+          "latency_ms": 0.0,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": []
+        }
+      ]
+    },
+    "alert_only": {
+      "correct": 12,
+      "both_correct": 2,
+      "usage": {
+        "requests": 24,
+        "measured": 24,
+        "input": 7984,
+        "output": 5873,
+        "cache_hit": 0,
+        "cache_miss": 7984,
+        "total": 13857,
+        "estimate_CNY_peak": 0.062952
+      },
+      "runs": [
+        {
+          "alert_id": "TP-aa17f81f9b715",
+          "status": "ok",
+          "latency_ms": 1997.46,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 335,
+              "cache_hit": 0,
+              "cache_miss": 335,
+              "output": 262,
+              "total": 597,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4a542a215c0fe",
+          "status": "ok",
+          "latency_ms": 1937.31,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 326,
+              "cache_hit": 0,
+              "cache_miss": 326,
+              "output": 218,
+              "total": 544,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-79851658cff60",
+          "status": "ok",
+          "latency_ms": 1934.95,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 341,
+              "cache_hit": 0,
+              "cache_miss": 341,
+              "output": 213,
+              "total": 554,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4064b48713bff",
+          "status": "ok",
+          "latency_ms": 2131.6,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 338,
+              "cache_hit": 0,
+              "cache_miss": 338,
+              "output": 247,
+              "total": 585,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-059a183f5ef6e",
+          "status": "ok",
+          "latency_ms": 2576.77,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 331,
+              "cache_hit": 0,
+              "cache_miss": 331,
+              "output": 367,
+              "total": 698,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-a03ab137c92cd",
+          "status": "ok",
+          "latency_ms": 2221.76,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 331,
+              "cache_hit": 0,
+              "cache_miss": 331,
+              "output": 256,
+              "total": 587,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-c061757be8410",
+          "status": "ok",
+          "latency_ms": 2271.96,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 323,
+              "cache_hit": 0,
+              "cache_miss": 323,
+              "output": 324,
+              "total": 647,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-3665ff861a72e",
+          "status": "ok",
+          "latency_ms": 2057.58,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 333,
+              "cache_hit": 0,
+              "cache_miss": 333,
+              "output": 220,
+              "total": 553,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-5be959369ae53",
+          "status": "ok",
+          "latency_ms": 1735.26,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 332,
+              "cache_hit": 0,
+              "cache_miss": 332,
+              "output": 185,
+              "total": 517,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-1ab1e4143bfe2",
+          "status": "ok",
+          "latency_ms": 1442.93,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 335,
+              "cache_hit": 0,
+              "cache_miss": 335,
+              "output": 161,
+              "total": 496,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8ca01aaecf795",
+          "status": "ok",
+          "latency_ms": 1990.26,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 334,
+              "cache_hit": 0,
+              "cache_miss": 334,
+              "output": 223,
+              "total": 557,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-a075dbf48ea46",
+          "status": "ok",
+          "latency_ms": 1608.13,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 332,
+              "cache_hit": 0,
+              "cache_miss": 332,
+              "output": 165,
+              "total": 497,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-0a13b8205a539",
+          "status": "ok",
+          "latency_ms": 2191.68,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 328,
+              "cache_hit": 0,
+              "cache_miss": 328,
+              "output": 266,
+              "total": 594,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-7e053df29b22d",
+          "status": "ok",
+          "latency_ms": 1967.59,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 333,
+              "cache_hit": 0,
+              "cache_miss": 333,
+              "output": 233,
+              "total": 566,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-f5911fc4503c1",
+          "status": "ok",
+          "latency_ms": 2291.09,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 330,
+              "cache_hit": 0,
+              "cache_miss": 330,
+              "output": 328,
+              "total": 658,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-d87d013786214",
+          "status": "ok",
+          "latency_ms": 1906.99,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 325,
+              "cache_hit": 0,
+              "cache_miss": 325,
+              "output": 231,
+              "total": 556,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-92752f21da454",
+          "status": "ok",
+          "latency_ms": 1715.93,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 333,
+              "cache_hit": 0,
+              "cache_miss": 333,
+              "output": 205,
+              "total": 538,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-1e8d892b39d3f",
+          "status": "ok",
+          "latency_ms": 2110.57,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 337,
+              "cache_hit": 0,
+              "cache_miss": 337,
+              "output": 240,
+              "total": 577,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-461eaa696317b",
+          "status": "ok",
+          "latency_ms": 2432.34,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 330,
+              "cache_hit": 0,
+              "cache_miss": 330,
+              "output": 364,
+              "total": 694,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-2bd9f67869067",
+          "status": "ok",
+          "latency_ms": 2382.61,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 338,
+              "cache_hit": 0,
+              "cache_miss": 338,
+              "output": 264,
+              "total": 602,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8d923f941e969",
+          "status": "ok",
+          "latency_ms": 2122.56,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 331,
+              "cache_hit": 0,
+              "cache_miss": 331,
+              "output": 270,
+              "total": 601,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-f6b0d976be267",
+          "status": "ok",
+          "latency_ms": 1995.22,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 331,
+              "cache_hit": 0,
+              "cache_miss": 331,
+              "output": 209,
+              "total": 540,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4d7d0bbefaf2f",
+          "status": "ok",
+          "latency_ms": 1849.74,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 334,
+              "cache_hit": 0,
+              "cache_miss": 334,
+              "output": 205,
+              "total": 539,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8eebacbd9838a",
+          "status": "ok",
+          "latency_ms": 1985.44,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 343,
+              "cache_hit": 0,
+              "cache_miss": 343,
+              "output": 217,
+              "total": 560,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ]
+    },
+    "agent_tools_only": {
+      "correct": 21,
+      "both_correct": 10,
+      "usage": {
+        "requests": 48,
+        "measured": 48,
+        "input": 57925,
+        "output": 14969,
+        "cache_hit": 32896,
+        "cache_miss": 25029,
+        "total": 72894,
+        "estimate_CNY_peak": 0.17112584
+      },
+      "runs": [
+        {
+          "alert_id": "TP-aa17f81f9b715",
+          "status": "ok",
+          "latency_ms": 3355.74,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 808,
+              "cache_hit": 512,
+              "cache_miss": 296,
+              "output": 89,
+              "total": 897,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1668,
+              "cache_hit": 896,
+              "cache_miss": 772,
+              "output": 412,
+              "total": 2080,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4a542a215c0fe",
+          "status": "ok",
+          "latency_ms": 4000.77,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 799,
+              "cache_hit": 512,
+              "cache_miss": 287,
+              "output": 104,
+              "total": 903,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1728,
+              "cache_hit": 896,
+              "cache_miss": 832,
+              "output": 543,
+              "total": 2271,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-79851658cff60",
+          "status": "ok",
+          "latency_ms": 3856.38,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 814,
+              "cache_hit": 512,
+              "cache_miss": 302,
+              "output": 100,
+              "total": 914,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1598,
+              "cache_hit": 896,
+              "cache_miss": 702,
+              "output": 490,
+              "total": 2088,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4064b48713bff",
+          "status": "ok",
+          "latency_ms": 4240.45,
+          "verdict": "malicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 811,
+              "cache_hit": 512,
+              "cache_miss": 299,
+              "output": 102,
+              "total": 913,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1623,
+              "cache_hit": 896,
+              "cache_miss": 727,
+              "output": 561,
+              "total": 2184,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-059a183f5ef6e",
+          "status": "ok",
+          "latency_ms": 3666.66,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 804,
+              "cache_hit": 512,
+              "cache_miss": 292,
+              "output": 104,
+              "total": 908,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1506,
+              "cache_hit": 896,
+              "cache_miss": 610,
+              "output": 507,
+              "total": 2013,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-a03ab137c92cd",
+          "status": "ok",
+          "latency_ms": 4275.64,
+          "verdict": "malicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 804,
+              "cache_hit": 512,
+              "cache_miss": 292,
+              "output": 100,
+              "total": 904,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1635,
+              "cache_hit": 896,
+              "cache_miss": 739,
+              "output": 625,
+              "total": 2260,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-c061757be8410",
+          "status": "ok",
+          "latency_ms": 4538.22,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 796,
+              "cache_hit": 512,
+              "cache_miss": 284,
+              "output": 98,
+              "total": 894,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1709,
+              "cache_hit": 768,
+              "cache_miss": 941,
+              "output": 630,
+              "total": 2339,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-3665ff861a72e",
+          "status": "ok",
+          "latency_ms": 3439.74,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 806,
+              "cache_hit": 512,
+              "cache_miss": 294,
+              "output": 102,
+              "total": 908,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1539,
+              "cache_hit": 896,
+              "cache_miss": 643,
+              "output": 419,
+              "total": 1958,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-5be959369ae53",
+          "status": "ok",
+          "latency_ms": 4415.66,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 805,
+              "cache_hit": 512,
+              "cache_miss": 293,
+              "output": 100,
+              "total": 905,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1531,
+              "cache_hit": 896,
+              "cache_miss": 635,
+              "output": 564,
+              "total": 2095,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-1ab1e4143bfe2",
+          "status": "ok",
+          "latency_ms": 4265.03,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 808,
+              "cache_hit": 512,
+              "cache_miss": 296,
+              "output": 106,
+              "total": 914,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1562,
+              "cache_hit": 896,
+              "cache_miss": 666,
+              "output": 569,
+              "total": 2131,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8ca01aaecf795",
+          "status": "ok",
+          "latency_ms": 3689.12,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 807,
+              "cache_hit": 0,
+              "cache_miss": 807,
+              "output": 102,
+              "total": 909,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1668,
+              "cache_hit": 896,
+              "cache_miss": 772,
+              "output": 454,
+              "total": 2122,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-a075dbf48ea46",
+          "status": "ok",
+          "latency_ms": 4916.95,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 805,
+              "cache_hit": 512,
+              "cache_miss": 293,
+              "output": 100,
+              "total": 905,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1545,
+              "cache_hit": 896,
+              "cache_miss": 649,
+              "output": 546,
+              "total": 2091,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-0a13b8205a539",
+          "status": "ok",
+          "latency_ms": 4932.43,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 801,
+              "cache_hit": 512,
+              "cache_miss": 289,
+              "output": 104,
+              "total": 905,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1717,
+              "cache_hit": 896,
+              "cache_miss": 821,
+              "output": 610,
+              "total": 2327,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-7e053df29b22d",
+          "status": "ok",
+          "latency_ms": 5092.09,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 806,
+              "cache_hit": 512,
+              "cache_miss": 294,
+              "output": 104,
+              "total": 910,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1646,
+              "cache_hit": 896,
+              "cache_miss": 750,
+              "output": 574,
+              "total": 2220,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-f5911fc4503c1",
+          "status": "ok",
+          "latency_ms": 3459.79,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 803,
+              "cache_hit": 512,
+              "cache_miss": 291,
+              "output": 102,
+              "total": 905,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1491,
+              "cache_hit": 896,
+              "cache_miss": 595,
+              "output": 443,
+              "total": 1934,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-d87d013786214",
+          "status": "ok",
+          "latency_ms": 5132.22,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 798,
+              "cache_hit": 512,
+              "cache_miss": 286,
+              "output": 98,
+              "total": 896,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1696,
+              "cache_hit": 896,
+              "cache_miss": 800,
+              "output": 691,
+              "total": 2387,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-92752f21da454",
+          "status": "ok",
+          "latency_ms": 4170.69,
+          "verdict": "malicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 806,
+              "cache_hit": 512,
+              "cache_miss": 294,
+              "output": 100,
+              "total": 906,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1586,
+              "cache_hit": 896,
+              "cache_miss": 690,
+              "output": 537,
+              "total": 2123,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-1e8d892b39d3f",
+          "status": "ok",
+          "latency_ms": 3782.71,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 810,
+              "cache_hit": 512,
+              "cache_miss": 298,
+              "output": 93,
+              "total": 903,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1581,
+              "cache_hit": 896,
+              "cache_miss": 685,
+              "output": 436,
+              "total": 2017,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-461eaa696317b",
+          "status": "ok",
+          "latency_ms": 3804.1,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 803,
+              "cache_hit": 512,
+              "cache_miss": 291,
+              "output": 85,
+              "total": 888,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1605,
+              "cache_hit": 768,
+              "cache_miss": 837,
+              "output": 517,
+              "total": 2122,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-2bd9f67869067",
+          "status": "ok",
+          "latency_ms": 4059.27,
+          "verdict": "malicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 811,
+              "cache_hit": 512,
+              "cache_miss": 299,
+              "output": 102,
+              "total": 913,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1614,
+              "cache_hit": 896,
+              "cache_miss": 718,
+              "output": 514,
+              "total": 2128,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8d923f941e969",
+          "status": "ok",
+          "latency_ms": 4891.2,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 804,
+              "cache_hit": 512,
+              "cache_miss": 292,
+              "output": 102,
+              "total": 906,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1626,
+              "cache_hit": 896,
+              "cache_miss": 730,
+              "output": 561,
+              "total": 2187,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-f6b0d976be267",
+          "status": "ok",
+          "latency_ms": 3466.8,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 804,
+              "cache_hit": 512,
+              "cache_miss": 292,
+              "output": 87,
+              "total": 891,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1544,
+              "cache_hit": 768,
+              "cache_miss": 776,
+              "output": 291,
+              "total": 1835,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4d7d0bbefaf2f",
+          "status": "ok",
+          "latency_ms": 4781.12,
+          "verdict": "suspicious",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 807,
+              "cache_hit": 512,
+              "cache_miss": 295,
+              "output": 108,
+              "total": 915,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1571,
+              "cache_hit": 896,
+              "cache_miss": 675,
+              "output": 557,
+              "total": 2128,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8eebacbd9838a",
+          "status": "ok",
+          "latency_ms": 4066.55,
+          "verdict": "benign",
+          "citation_ids": [],
+          "requests": [
+            {
+              "input": 816,
+              "cache_hit": 512,
+              "cache_miss": 304,
+              "output": 104,
+              "total": 920,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1600,
+              "cache_hit": 896,
+              "cache_miss": 704,
+              "output": 522,
+              "total": 2122,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ]
+    },
+    "agent_rag": {
+      "correct": 24,
+      "both_correct": 12,
+      "usage": {
+        "requests": 54,
+        "measured": 54,
+        "input": 90459,
+        "output": 18035,
+        "cache_hit": 45952,
+        "cache_miss": 44507,
+        "total": 108494,
+        "estimate_CNY_peak": 0.23513208
+      },
+      "runs": [
+        {
+          "alert_id": "TP-aa17f81f9b715",
+          "status": "ok",
+          "latency_ms": 4515.9,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-IDENTITY-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-03",
+            "KB-TRIAGE-POLICY-04"
+          ],
+          "requests": [
+            {
+              "input": 903,
+              "cache_hit": 512,
+              "cache_miss": 391,
+              "output": 166,
+              "total": 1069,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2473,
+              "cache_hit": 1024,
+              "cache_miss": 1449,
+              "output": 714,
+              "total": 3187,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4a542a215c0fe",
+          "status": "ok",
+          "latency_ms": 3693.65,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-IDENTITY-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 894,
+              "cache_hit": 512,
+              "cache_miss": 382,
+              "output": 166,
+              "total": 1060,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2587,
+              "cache_hit": 1024,
+              "cache_miss": 1563,
+              "output": 480,
+              "total": 3067,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-79851658cff60",
+          "status": "ok",
+          "latency_ms": 4503.63,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-DATA-TRANSFER-PLAYBOOK-01",
+            "KB-DATA-TRANSFER-PLAYBOOK-02",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 909,
+              "cache_hit": 512,
+              "cache_miss": 397,
+              "output": 146,
+              "total": 1055,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2397,
+              "cache_hit": 1024,
+              "cache_miss": 1373,
+              "output": 645,
+              "total": 3042,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4064b48713bff",
+          "status": "ok",
+          "latency_ms": 4136.17,
+          "verdict": "malicious",
+          "citation_ids": [
+            "KB-DATA-TRANSFER-PLAYBOOK-01",
+            "KB-DATA-TRANSFER-PLAYBOOK-02",
+            "KB-DATA-TRANSFER-PLAYBOOK-03"
+          ],
+          "requests": [
+            {
+              "input": 906,
+              "cache_hit": 512,
+              "cache_miss": 394,
+              "output": 171,
+              "total": 1077,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2343,
+              "cache_hit": 1024,
+              "cache_miss": 1319,
+              "output": 573,
+              "total": 2916,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-059a183f5ef6e",
+          "status": "ok",
+          "latency_ms": 5158.29,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-ENDPOINT-PLAYBOOK-03",
+            "KB-TRIAGE-POLICY-03",
+            "KB-TRIAGE-POLICY-04"
+          ],
+          "requests": [
+            {
+              "input": 899,
+              "cache_hit": 512,
+              "cache_miss": 387,
+              "output": 104,
+              "total": 1003,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1601,
+              "cache_hit": 896,
+              "cache_miss": 705,
+              "output": 158,
+              "total": 1759,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2839,
+              "cache_hit": 1664,
+              "cache_miss": 1175,
+              "output": 620,
+              "total": 3459,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-a03ab137c92cd",
+          "status": "ok",
+          "latency_ms": 4552.41,
+          "verdict": "malicious",
+          "citation_ids": [
+            "KB-TRIAGE-POLICY-02",
+            "KB-ENDPOINT-PLAYBOOK-02",
+            "KB-TRIAGE-POLICY-05"
+          ],
+          "requests": [
+            {
+              "input": 899,
+              "cache_hit": 512,
+              "cache_miss": 387,
+              "output": 100,
+              "total": 999,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1730,
+              "cache_hit": 896,
+              "cache_miss": 834,
+              "output": 96,
+              "total": 1826,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2399,
+              "cache_hit": 1792,
+              "cache_miss": 607,
+              "output": 611,
+              "total": 3010,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-c061757be8410",
+          "status": "ok",
+          "latency_ms": 3887.36,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-IDENTITY-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 891,
+              "cache_hit": 512,
+              "cache_miss": 379,
+              "output": 160,
+              "total": 1051,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2552,
+              "cache_hit": 1024,
+              "cache_miss": 1528,
+              "output": 442,
+              "total": 2994,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-3665ff861a72e",
+          "status": "ok",
+          "latency_ms": 3750.34,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 901,
+              "cache_hit": 512,
+              "cache_miss": 389,
+              "output": 164,
+              "total": 1065,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2402,
+              "cache_hit": 1024,
+              "cache_miss": 1378,
+              "output": 477,
+              "total": 2879,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-5be959369ae53",
+          "status": "ok",
+          "latency_ms": 4833.0,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-TRIAGE-POLICY-03",
+            "KB-ENDPOINT-PLAYBOOK-03",
+            "KB-TRIAGE-POLICY-01"
+          ],
+          "requests": [
+            {
+              "input": 900,
+              "cache_hit": 512,
+              "cache_miss": 388,
+              "output": 100,
+              "total": 1000,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1626,
+              "cache_hit": 896,
+              "cache_miss": 730,
+              "output": 91,
+              "total": 1717,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2346,
+              "cache_hit": 1664,
+              "cache_miss": 682,
+              "output": 593,
+              "total": 2939,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-1ab1e4143bfe2",
+          "status": "ok",
+          "latency_ms": 3806.02,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-ENDPOINT-PLAYBOOK-03",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 903,
+              "cache_hit": 512,
+              "cache_miss": 391,
+              "output": 167,
+              "total": 1070,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2329,
+              "cache_hit": 1024,
+              "cache_miss": 1305,
+              "output": 530,
+              "total": 2859,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8ca01aaecf795",
+          "status": "ok",
+          "latency_ms": 3725.98,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-IDENTITY-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 902,
+              "cache_hit": 0,
+              "cache_miss": 902,
+              "output": 164,
+              "total": 1066,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2458,
+              "cache_hit": 1024,
+              "cache_miss": 1434,
+              "output": 507,
+              "total": 2965,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-a075dbf48ea46",
+          "status": "ok",
+          "latency_ms": 4231.29,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-ENDPOINT-PLAYBOOK-03",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 900,
+              "cache_hit": 512,
+              "cache_miss": 388,
+              "output": 164,
+              "total": 1064,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2326,
+              "cache_hit": 1024,
+              "cache_miss": 1302,
+              "output": 515,
+              "total": 2841,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-0a13b8205a539",
+          "status": "ok",
+          "latency_ms": 4568.39,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-IDENTITY-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 896,
+              "cache_hit": 512,
+              "cache_miss": 384,
+              "output": 170,
+              "total": 1066,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2584,
+              "cache_hit": 1024,
+              "cache_miss": 1560,
+              "output": 625,
+              "total": 3209,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-7e053df29b22d",
+          "status": "ok",
+          "latency_ms": 5007.43,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-TRIAGE-POLICY-02",
+            "KB-ENDPOINT-PLAYBOOK-02"
+          ],
+          "requests": [
+            {
+              "input": 901,
+              "cache_hit": 512,
+              "cache_miss": 389,
+              "output": 104,
+              "total": 1005,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1741,
+              "cache_hit": 896,
+              "cache_miss": 845,
+              "output": 96,
+              "total": 1837,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2513,
+              "cache_hit": 1792,
+              "cache_miss": 721,
+              "output": 634,
+              "total": 3147,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-f5911fc4503c1",
+          "status": "ok",
+          "latency_ms": 4888.34,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-ENDPOINT-PLAYBOOK-03",
+            "KB-ENDPOINT-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-04"
+          ],
+          "requests": [
+            {
+              "input": 898,
+              "cache_hit": 512,
+              "cache_miss": 386,
+              "output": 102,
+              "total": 1000,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1586,
+              "cache_hit": 896,
+              "cache_miss": 690,
+              "output": 143,
+              "total": 1729,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2817,
+              "cache_hit": 1664,
+              "cache_miss": 1153,
+              "output": 580,
+              "total": 3397,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-d87d013786214",
+          "status": "ok",
+          "latency_ms": 4954.75,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-IDENTITY-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 893,
+              "cache_hit": 512,
+              "cache_miss": 381,
+              "output": 98,
+              "total": 991,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 1791,
+              "cache_hit": 896,
+              "cache_miss": 895,
+              "output": 86,
+              "total": 1877,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2572,
+              "cache_hit": 1792,
+              "cache_miss": 780,
+              "output": 645,
+              "total": 3217,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-92752f21da454",
+          "status": "ok",
+          "latency_ms": 3852.59,
+          "verdict": "malicious",
+          "citation_ids": [
+            "KB-DATA-TRANSFER-PLAYBOOK-01",
+            "KB-DATA-TRANSFER-PLAYBOOK-02"
+          ],
+          "requests": [
+            {
+              "input": 901,
+              "cache_hit": 512,
+              "cache_miss": 389,
+              "output": 167,
+              "total": 1068,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2281,
+              "cache_hit": 1024,
+              "cache_miss": 1257,
+              "output": 490,
+              "total": 2771,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-1e8d892b39d3f",
+          "status": "ok",
+          "latency_ms": 4735.04,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-DATA-TRANSFER-PLAYBOOK-01",
+            "KB-DATA-TRANSFER-PLAYBOOK-02",
+            "KB-DATA-TRANSFER-PLAYBOOK-03"
+          ],
+          "requests": [
+            {
+              "input": 905,
+              "cache_hit": 512,
+              "cache_miss": 393,
+              "output": 174,
+              "total": 1079,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2310,
+              "cache_hit": 1024,
+              "cache_miss": 1286,
+              "output": 619,
+              "total": 2929,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-461eaa696317b",
+          "status": "ok",
+          "latency_ms": 4468.35,
+          "verdict": "malicious",
+          "citation_ids": [
+            "KB-IDENTITY-PLAYBOOK-02",
+            "KB-IDENTITY-PLAYBOOK-03",
+            "KB-TRIAGE-POLICY-02"
+          ],
+          "requests": [
+            {
+              "input": 898,
+              "cache_hit": 512,
+              "cache_miss": 386,
+              "output": 149,
+              "total": 1047,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2343,
+              "cache_hit": 1024,
+              "cache_miss": 1319,
+              "output": 676,
+              "total": 3019,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-2bd9f67869067",
+          "status": "ok",
+          "latency_ms": 4919.8,
+          "verdict": "malicious",
+          "citation_ids": [
+            "KB-DATA-TRANSFER-PLAYBOOK-01",
+            "KB-DATA-TRANSFER-PLAYBOOK-02",
+            "KB-DATA-TRANSFER-PLAYBOOK-03"
+          ],
+          "requests": [
+            {
+              "input": 906,
+              "cache_hit": 512,
+              "cache_miss": 394,
+              "output": 168,
+              "total": 1074,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2328,
+              "cache_hit": 1024,
+              "cache_miss": 1304,
+              "output": 594,
+              "total": 2922,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8d923f941e969",
+          "status": "ok",
+          "latency_ms": 4291.3,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-IDENTITY-PLAYBOOK-02",
+            "KB-IDENTITY-PLAYBOOK-03",
+            "KB-TRIAGE-POLICY-02"
+          ],
+          "requests": [
+            {
+              "input": 899,
+              "cache_hit": 512,
+              "cache_miss": 387,
+              "output": 167,
+              "total": 1066,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2364,
+              "cache_hit": 1024,
+              "cache_miss": 1340,
+              "output": 563,
+              "total": 2927,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-f6b0d976be267",
+          "status": "ok",
+          "latency_ms": 3974.14,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-DATA-TRANSFER-PLAYBOOK-02",
+            "KB-DATA-TRANSFER-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 899,
+              "cache_hit": 512,
+              "cache_miss": 387,
+              "output": 170,
+              "total": 1069,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2385,
+              "cache_hit": 1024,
+              "cache_miss": 1361,
+              "output": 495,
+              "total": 2880,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-4d7d0bbefaf2f",
+          "status": "ok",
+          "latency_ms": 4578.78,
+          "verdict": "suspicious",
+          "citation_ids": [
+            "KB-DATA-TRANSFER-PLAYBOOK-02",
+            "KB-DATA-TRANSFER-PLAYBOOK-01",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 902,
+              "cache_hit": 512,
+              "cache_miss": 390,
+              "output": 180,
+              "total": 1082,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2404,
+              "cache_hit": 1024,
+              "cache_miss": 1380,
+              "output": 645,
+              "total": 3049,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "alert_id": "TP-8eebacbd9838a",
+          "status": "ok",
+          "latency_ms": 4871.26,
+          "verdict": "benign",
+          "citation_ids": [
+            "KB-DATA-TRANSFER-PLAYBOOK-01",
+            "KB-DATA-TRANSFER-PLAYBOOK-02",
+            "KB-TRIAGE-POLICY-03"
+          ],
+          "requests": [
+            {
+              "input": 911,
+              "cache_hit": 512,
+              "cache_miss": 399,
+              "output": 167,
+              "total": 1078,
+              "finish_reason": "tool_calls"
+            },
+            {
+              "input": 2416,
+              "cache_hit": 1024,
+              "cache_miss": 1392,
+              "output": 504,
+              "total": 2920,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
