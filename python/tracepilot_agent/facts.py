@@ -1,13 +1,12 @@
 """Structured-fact checks shared by the rule baseline and offline model.
 
-The checks audit only machine-readable event fields. They intentionally do not
-look at alert IDs, titles, device IDs, or other sample-specific values. A
-missing field is reported as an evidence gap: it is never treated as an
-explicit negative fact.
+Only structured observations may support a benign decision. Explicit adverse
+key/value observations in log text may veto one, never authorize one.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from typing import Any, Iterable, Literal, Mapping, Sequence
 
 APPROVED_BENIGN_SIGNALS = frozenset(
@@ -54,6 +53,7 @@ _APPROVAL_FALSE_KEYS = (
     "approval_covers_task",
 )
 _TRUST_FALSE_KEYS = (
+    "trusted_destination",
     "destination_trusted",
     "target_trusted",
     "destination_allowlisted",
@@ -373,6 +373,47 @@ def _is_network_inventory(events: Sequence[Mapping[str, Any]], rule: str) -> boo
     )
 
 
+# Never infer a verdict from free prose. Recognize only explicit log fields
+# delimited like key=value or JSON, not substrings of filenames or URLs.
+_LOG_RISK_FIELDS = {
+    **dict.fromkeys(_SIGNED_FALSE_KEYS, ("signed_process_contradiction", False)),
+    **dict.fromkeys(_APPROVAL_FALSE_KEYS, ("approved_automation_contradiction", False)),
+    **dict.fromkeys(_TRUST_FALSE_KEYS, ("trusted_destination_contradiction", False)),
+    **dict.fromkeys(_SENSITIVE_BOOL_KEYS, ("sensitive_content_detected", True)),
+    "dlp_status": ("sensitive_content_detected", None),
+}
+_LOG_FIELD = re.compile(
+    r"""(?:^|[\s,;|{])["']?(?P<key>""" + "|".join(_LOG_RISK_FIELDS)
+    + r""")["']?\s*[:=]\s*["']?(?P<value>[\w-]+)["']?(?=$|[\s,;|}\]])""",
+    re.IGNORECASE,
+)
+
+
+def _log_conflicts(events: Sequence[Mapping[str, Any]]) -> list[FactFinding]:
+    findings = []
+    for event in events:
+        seen: set[str] = set()
+        for source in ("raw", "message"):
+            text = event.get(source)
+            if not isinstance(text, str):
+                continue
+            for match in _LOG_FIELD.finditer(text):
+                key = match["key"].casefold()
+                value = match["value"].casefold()
+                code, risk = _LOG_RISK_FIELDS[key]
+                adverse = value in _DLP_RISK_STATUS if risk is None else _bool_value(value) is risk
+                if not adverse or key in seen:
+                    continue
+                seen.add(key)
+                findings.append(FactFinding(
+                    code=code,
+                    field=key,
+                    evidence_ids=(_event_id(event),),
+                    message=f"事件 {_event_id(event)} 的原始日志含 {key}={value}，请核实后再决定是否放行。",
+                ))
+    return findings
+
+
 def _audit_data_transfer(
     events: Sequence[Mapping[str, Any]], alert_kind: str, rule: str
 ) -> tuple[list[FactFinding], list[FactFinding], list[FactFinding]]:
@@ -536,7 +577,8 @@ def audit_facts(
         )
     )
     malicious_signal = bool(signal_set & {"malicious_ioc", "malicious_hash"})
-    if not approved_candidate and not identity_candidate and not malicious_signal:
+    log_conflicts = _log_conflicts(normalized_events)
+    if not approved_candidate and not identity_candidate and not malicious_signal and not log_conflicts:
         return FactAudit()
 
     conflicts: list[FactFinding] = []
@@ -562,6 +604,12 @@ def audit_facts(
         gaps.extend(found_gaps)
         supports.extend(found_supports)
 
+    # A source can report the same observation in details, raw and message.
+    # Retain a conflicting raw observation even when details appear clean.
+    observed = {(item.evidence_ids, item.field) for item in conflicts}
+    conflicts.extend(item for item in log_conflicts if (item.evidence_ids, item.field) not in observed)
+    if any(item.code == "sensitive_content_detected" for item in conflicts):
+        supports = [item for item in supports if item.code != "dlp_clean"]
     status: FactStatus
     if conflicts:
         status = "conflicted"

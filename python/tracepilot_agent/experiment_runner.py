@@ -111,6 +111,10 @@ def _git(args: list[str]) -> str:
         completed = subprocess.run(
             ["git", *args],
             cwd=str(PROJECT_ROOT),
+            # Windows can drop empty Git config values from the native
+            # environment when a temporary os.environ override is restored.
+            # Preserve the full mapping so resume reads the same HEAD.
+            env=os.environ.copy(),
             check=False,
             capture_output=True,
             text=True,

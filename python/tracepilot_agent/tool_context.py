@@ -17,6 +17,19 @@ CONTEXT_TOOL = "get_entity_context"
 RAG_TOOL = "search_security_knowledge"
 KNOWN_TOOLS = frozenset({TELEMETRY_TOOL, CONTEXT_TOOL, RAG_TOOL})
 ALERT_SCOPED_TOOLS = frozenset({TELEMETRY_TOOL, CONTEXT_TOOL})
+PLAYBOOK_DOMAINS = {
+    "IDENTITY-PLAYBOOK": "identity",
+    "ENDPOINT-PLAYBOOK": "endpoint",
+    "DATA-TRANSFER-PLAYBOOK": "data",
+}
+
+
+def outside_alert_domain(source_id: str, alert_kind: str) -> bool:
+    """Flag known mismatches only. Shared policies and unknown sources prove no semantics."""
+    domain = PLAYBOOK_DOMAINS.get(source_id)
+    return domain is not None and bool(alert_kind) and domain != alert_kind
+
+
 ERROR_STATUSES = frozenset({"error", "failed", "failure", "timeout", "timed_out"})
 
 

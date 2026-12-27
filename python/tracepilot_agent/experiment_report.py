@@ -529,7 +529,7 @@ def _build_sections(
     sections.append(
         {
             "heading": "证据与引用核验",
-            "paragraphs": ["证据/引用 ID 有效率只检查 ID 是否来自本次成功工具返回；真实但无关的引用不会因此被判为错误。关键证据召回分别按正式 approved 与草案标签展示；语义支持率缺少独立标注，明确标为不可用。"],
+            "paragraphs": ["证据与引用 ID 有效率只衡量编号是否来自本次成功的工具返回。系统另行检查专用手册与告警领域是否匹配。关键证据召回分别按人工批准和草案标签展示。语义支持率缺少独立标注，暂不可用。"],
             "tables": [
                 {
                     "headers": ["系统", "证据声称覆盖", "引用覆盖", "证据 ID 有效率", "引用 ID 有效率", "关键证据召回（正式）", "关键证据召回（草案）", "知识缺口披露率", "语义支持率"],
@@ -710,7 +710,7 @@ def _render_markdown(
     experiment_id: str,
     sections: Sequence[Mapping[str, Any]],
 ) -> str:
-    lines = [f"# TracePilot 离线评测报告 — {experiment_id}", ""]
+    lines = [f"# TracePilot 评测报告 — {experiment_id}", ""]
     for section in sections:
         lines.extend([f"## {section['heading']}", ""])
         for paragraph in section.get("paragraphs", []):
@@ -743,7 +743,7 @@ def _render_html(
         "<!doctype html>",
         '<html lang="zh-CN"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        f"<title>TracePilot 离线评测报告 — {esc(experiment_id)}</title>",
+        f"<title>TracePilot 评测报告 — {esc(experiment_id)}</title>",
         "<style>"
         "body{font:14px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:1280px;margin:24px auto;padding:0 20px;color:#1f2933}"
         "h1{font-size:1.8rem}h2{border-bottom:1px solid #cbd5e1;padding-bottom:.25rem;margin-top:2rem}"
@@ -751,7 +751,7 @@ def _render_html(
         "th,td{border:1px solid #cbd5e1;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}"
         "th{background:#f1f5f9}pre{background:#f8fafc;border:1px solid #cbd5e1;padding:10px;overflow:auto}"
         "</style></head><body>",
-        f"<h1>TracePilot 离线评测报告 — {esc(experiment_id)}</h1>",
+        f"<h1>TracePilot 评测报告 — {esc(experiment_id)}</h1>",
     ]
     for section in sections:
         body.append(f"<h2>{esc(str(section['heading']))}</h2>")

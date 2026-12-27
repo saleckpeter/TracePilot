@@ -33,6 +33,7 @@ from .tools import build_tools
 from .tool_context import (
     ToolContext,
     collect_tool_context,
+    outside_alert_domain,
 )
 
 
@@ -206,9 +207,19 @@ def validate_citations(
     output: TriageOutput,
     available_evidence_ids: list[str],
     available_citation_ids: list[str],
+    *,
+    alert_kind: str = "",
+    retrieval_hits: list[dict[str, Any]] | None = None,
 ) -> CitationValidation:
     available_evidence = set(available_evidence_ids)
     available_citations = set(available_citation_ids)
+    # Only use metadata from this investigation's accepted tool returns.
+    mismatched = {
+        hit.get("chunk_id") for hit in retrieval_hits or []
+        if outside_alert_domain(str(hit.get("source_id", "")), alert_kind)
+    }
+    valid = [item for item in output.citation_ids if item in available_citations]
+    outside = [item for item in valid if item in mismatched]
     return CitationValidation(
         valid_evidence_ids=[
             item for item in output.evidence_ids if item in available_evidence
@@ -216,9 +227,9 @@ def validate_citations(
         invalid_evidence_ids=[
             item for item in output.evidence_ids if item not in available_evidence
         ],
-        valid_citation_ids=[
-            item for item in output.citation_ids if item in available_citations
-        ],
+        valid_citation_ids=valid,
+        out_of_scope_citation_ids=outside,
+        semantic_support="scope_mismatch" if outside else "unverified" if valid else "not_assessed",
         invalid_citation_ids=[
             item for item in output.citation_ids if item not in available_citations
         ],
@@ -266,6 +277,8 @@ def evaluate_contract(
         issues.append("invalid_evidence_ids")
     if validation.invalid_citation_ids:
         issues.append("invalid_citation_ids")
+    if validation.out_of_scope_citation_ids:
+        issues.append("citation_domain_mismatch")
     if alert_only:
         if output.evidence_ids or output.citation_ids:
             issues.append("alert_only_ids_must_be_empty")
@@ -554,6 +567,8 @@ class InvestigationAgent:
                 current_output,
                 current_context.evidence_ids,
                 current_context.citation_ids,
+                alert_kind=case.alert.kind,
+                retrieval_hits=current_context.retrieval_hits,
             )
             current_checks = evaluate_contract(
                 output=current_output,
@@ -583,7 +598,7 @@ class InvestigationAgent:
                 messages=messages,
                 checks=checks,
                 evidence_ids=evidence_ids,
-                citation_ids=citation_ids,
+                citation_ids=[cid for cid in citation_ids if cid not in validation.out_of_scope_citation_ids],
                 budget_left=max(1.0, budget - (time.perf_counter() - started)),
                 call_budget=call_budget,
             )
@@ -639,8 +654,10 @@ class InvestigationAgent:
         call_budget: int,
     ) -> list[Any] | None:
         context_lines: list[str] = []
+        if "citation_domain_mismatch" in checks.issues:
+            context_lines.append("引用了其他告警领域的专用手册，请移除无关引用，找不到合适依据时明确说明。")
         if checks.fact_conflicts:
-            context_lines.append("结构化事实冲突（不得继续判 benign）：")
+            context_lines.append("证据存在冲突，不能继续判为 benign。")
             context_lines.extend(f"- {item}" for item in checks.fact_conflicts)
         if checks.fact_gaps:
             context_lines.append("良性证据缺口（缺失不能当作正常）：")

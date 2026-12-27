@@ -722,7 +722,7 @@
           ],
           "citation_ids": [
             "KB-TRIAGE-POLICY-03",
-            "KB-IDENTITY-PLAYBOOK-04"
+            "KB-ENDPOINT-PLAYBOOK-03"
           ]
         },
         {
@@ -4048,8 +4048,8 @@
             "USER-ops.automation.9"
           ],
           "citation_ids": [
-            "KB-IDENTITY-PLAYBOOK-04",
-            "KB-TRIAGE-POLICY-03"
+            "KB-TRIAGE-POLICY-03",
+            "KB-ENDPOINT-PLAYBOOK-01"
           ]
         },
         {
@@ -4064,8 +4064,8 @@
             "USER-ops.automation.9"
           ],
           "citation_ids": [
-            "KB-IDENTITY-PLAYBOOK-04",
-            "KB-TRIAGE-POLICY-03"
+            "KB-TRIAGE-POLICY-03",
+            "KB-ENDPOINT-PLAYBOOK-01"
           ]
         },
         {

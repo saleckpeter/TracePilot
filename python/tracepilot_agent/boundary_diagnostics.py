@@ -412,20 +412,28 @@ def probe_citation_failed_tool() -> DiagnosticResult:
 
 def probe_citation_real_but_irrelevant() -> DiagnosticResult:
     agent = InvestigationAgent()
-    real_chunk = agent.knowledge_base.chunks[0].chunk_id
+    chunk = next(c for c in agent.knowledge_base.chunks if c.source_id == "DATA-TRANSFER-PLAYBOOK")
+    real_chunk = chunk.chunk_id
     output = _output(citation_ids=[real_chunk])
-    validation = validate_citations(output, ["EV-1"], [real_chunk])
+    validation = validate_citations(
+        output, ["EV-1"], [real_chunk], alert_kind="identity",
+        retrieval_hits=[{"chunk_id": real_chunk, "source_id": chunk.source_id}],
+    )
     checks = evaluate_contract(
         output=output, tool_calls=[], validation=validation,
         required_tools=(), max_tool_calls=8,
     )
-    accepted = bool(validation.valid_citation_ids) and not checks.issues
+    ok = (
+        validation.valid_citation_ids == [real_chunk]
+        and validation.out_of_scope_citation_ids == [real_chunk]
+        and "citation_domain_mismatch" in checks.issues
+    )
     return DiagnosticResult(
         "CI-04", "引用可信度",
-        "把真实存在但主题无关的知识片段 ID 放进 citation_ids（该演示未做语义支持标注）",
+        "身份类告警引用本次确实返回的数据传输专用手册，检验领域错配",
         "真实但与判断无关的引用不能被当成有支持；至少在无独立语义标注时应标不可验证",
-        f"valid_citation_ids={validation.valid_citation_ids}; issues={checks.issues}; accepted_as_no_issue={accepted}",
-        "gap" if accepted else "met", "agent.py / validate_citations / facts.py（无语义支持检查）",
+        f"valid_citation_ids={validation.valid_citation_ids}, issues={checks.issues}, support={validation.semantic_support}",
+        "met" if ok else "gap", "agent.py / validate_citations / evaluate_contract",
         "python scripts/run_boundary_diagnostics.py --id CI-04",
         {"valid_citation_ids": validation.valid_citation_ids, "issues": checks.issues},
     )

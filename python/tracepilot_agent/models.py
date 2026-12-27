@@ -16,6 +16,7 @@ from langchain_core.tools import BaseTool
 from langchain_openai import ChatOpenAI
 
 from .facts import FactAudit, audit_facts
+from .tool_context import outside_alert_domain
 
 
 class LiveModelConfigurationError(RuntimeError):
@@ -299,8 +300,11 @@ def _agent_output(
         "suspicious": 0.72,
     }[verdict]
     citation_ids = [
-        item["chunk_id"] for item in citations[:2] if item.get("chunk_id")
-    ]
+        item["chunk_id"] for item in citations
+        if item.get("chunk_id") and not outside_alert_domain(
+            item.get("source_id", ""), alert_kind or str(alert.get("kind", ""))
+        )
+    ][:2]
     summary = {
         "malicious": "工具证据支持恶意活动，存在可追溯的攻击行为和高风险上下文。",
         "benign": "现有证据能够解释异常，批准流程、可信上下文和正常行为相互支持。",

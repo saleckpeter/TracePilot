@@ -145,6 +145,8 @@ class CitationValidation(BaseModel):
     invalid_evidence_ids: list[str] = Field(default_factory=list)
     valid_citation_ids: list[str] = Field(default_factory=list)
     invalid_citation_ids: list[str] = Field(default_factory=list)
+    out_of_scope_citation_ids: list[str] = Field(default_factory=list)
+    semantic_support: Literal["not_assessed", "unverified", "scope_mismatch"] = "not_assessed"
 
 
 class InvestigationCheck(BaseModel):

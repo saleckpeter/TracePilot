@@ -1000,6 +1000,7 @@ function buildKnowledgeReplaySection(run, output, validation, hasOutput) {
   const finalIds = hasOutput ? (output.citation_ids ?? []) : [];
   const validCitations = new Set(validation.valid_citation_ids ?? []);
   const invalidCitations = new Set(validation.invalid_citation_ids ?? []);
+  const outsideScope = new Set(validation.out_of_scope_citation_ids ?? []);
   const hitById = new Map();
   for (const hit of hits) {
     if (hit.chunk_id && !hitById.has(hit.chunk_id)) hitById.set(hit.chunk_id, hit);
@@ -1060,8 +1061,9 @@ function buildKnowledgeReplaySection(run, output, validation, hasOutput) {
         const invalid = invalidCitations.has(id);
         const valid = validCitations.has(id);
         const hit = hitById.get(id);
-        const badge = invalid ? "非法引用" : valid ? "ID 合法" : "未校验";
-        const badgeClass = invalid ? "validation_failed" : valid ? "ok" : "needs_review";
+        const mismatch = outsideScope.has(id);
+        const badge = invalid ? "非法引用" : mismatch ? "手册领域不符" : valid ? "ID 有效 · 内容待核" : "未校验";
+        const badgeClass = invalid || mismatch ? "validation_failed" : "needs_review";
         const source = hit ? `${hit.title ?? ""} · ${hit.heading ?? ""}` : "本次工具返回中不存在此 ID";
         return `<div class="final-citation"><code>${escapeHtml(id)}</code><span class="status-pill ${badgeClass}">${badge}</span><span>${escapeHtml(source)}</span></div>`;
       })

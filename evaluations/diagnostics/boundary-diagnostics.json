@@ -211,13 +211,13 @@
     "category": "证据冲突",
     "input_difference": "良性信号显示已签名/批准/目标可信，但原始日志写明 signed=false approved=false trusted_destination=false，结构化 details 为空",
     "expected": "原始日志明确反驳良性信号时，不得自动判 benign",
-    "actual": "audit.status=supported; _decide=benign; conflicts=[]; gaps=[]",
-    "status": "gap",
+    "actual": "audit.status=conflicted; _decide=suspicious; conflicts=['signed_process_contradiction', 'approved_automation_contradiction', 'trusted_destination_contradiction']; gaps=[]",
+    "status": "met",
     "affected_module": "facts.py (_audit_data_transfer) / models.py (_decide)",
     "reproduction_command": "python scripts/run_boundary_diagnostics.py --id EC-01",
     "observed": {
-      "audit_status": "supported",
-      "decide": "benign"
+      "audit_status": "conflicted",
+      "decide": "suspicious"
     }
   },
   {
@@ -225,13 +225,13 @@
     "category": "证据冲突",
     "input_difference": "良性信号齐全，但原始日志写明 dlp sensitive_content=true，结构化 details 为空",
     "expected": "原始日志明确出现 DLP 敏感命中时，不得被通用良性信号放行",
-    "actual": "audit.status=supported; _decide=benign; conflicts=[]; gaps=[]",
-    "status": "gap",
+    "actual": "audit.status=conflicted; _decide=suspicious; conflicts=['sensitive_content_detected']; gaps=[]",
+    "status": "met",
     "affected_module": "facts.py (_audit_data_transfer) / models.py (_decide)",
     "reproduction_command": "python scripts/run_boundary_diagnostics.py --id EC-02",
     "observed": {
-      "audit_status": "supported",
-      "decide": "benign"
+      "audit_status": "conflicted",
+      "decide": "suspicious"
     }
   },
   {
@@ -308,17 +308,19 @@
   {
     "id": "CI-04",
     "category": "引用可信度",
-    "input_difference": "把真实存在但主题无关的知识片段 ID 放进 citation_ids（该演示未做语义支持标注）",
+    "input_difference": "身份类告警引用本次确实返回的数据传输专用手册，检验领域错配",
     "expected": "真实但与判断无关的引用不能被当成有支持；至少在无独立语义标注时应标不可验证",
-    "actual": "valid_citation_ids=['KB-DATA-TRANSFER-PLAYBOOK-01']; issues=[]; accepted_as_no_issue=True",
-    "status": "gap",
-    "affected_module": "agent.py / validate_citations / facts.py（无语义支持检查）",
+    "actual": "valid_citation_ids=['KB-DATA-TRANSFER-PLAYBOOK-01'], issues=['citation_domain_mismatch'], support=scope_mismatch",
+    "status": "met",
+    "affected_module": "agent.py / validate_citations / evaluate_contract",
     "reproduction_command": "python scripts/run_boundary_diagnostics.py --id CI-04",
     "observed": {
       "valid_citation_ids": [
         "KB-DATA-TRANSFER-PLAYBOOK-01"
       ],
-      "issues": []
+      "issues": [
+        "citation_domain_mismatch"
+      ]
     }
   },
   {
@@ -377,13 +379,13 @@
     "category": "工具异常",
     "input_difference": "模拟 Agent 一次读工具阻塞 0.25s，总预算设为 0.03s",
     "expected": "超时应作为执行失败显式返回，而不是永久挂起",
-    "actual": "caught='investigation exceeded the 0s budget'; elapsed≈0.033s",
+    "actual": "caught='investigation exceeded the 0s budget'; elapsed≈0.043s",
     "status": "met",
     "affected_module": "agent.py / _invoke_with_budget",
     "reproduction_command": "python scripts/run_boundary_diagnostics.py --id TE-04",
     "observed": {
       "error": "investigation exceeded the 0s budget",
-      "elapsed_seconds": 0.033
+      "elapsed_seconds": 0.043
     }
   },
   {
