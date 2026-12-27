@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import csv
+import argparse
+import shlex
 import copy
 import hashlib
 import json
@@ -63,6 +65,27 @@ def _rehash_manifest(directory: Path) -> None:
             info["sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
             info["bytes"] = target.stat().st_size
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def test_resume_hint_reuses_resolved_config_and_cli_overrides(tmp_path, capsys):
+    from tracepilot_agent.experiment_cli import add_experiment_subcommands, handle_experiment_command
+
+    parser = argparse.ArgumentParser()
+    add_experiment_subcommands(parser.add_subparsers())
+    root = tmp_path / "custom results"
+    args = parser.parse_args([
+        "experiment", "--provider", "simulated", "--case-limit", "1",
+        "--output-dir", str(root), "--interrupt-after-tasks", "1",
+    ])
+    assert handle_experiment_command(args, parser) == 130
+    hint = capsys.readouterr().err.split("Resume with: ")[-1].strip()
+    resume = parser.parse_args(shlex.split(hint)[2:])
+    assert resume.resume and resume.config.parent.parent == root
+    assert handle_experiment_command(resume, parser) == 0
+    summary = json.loads((resume.config.parent / "manifest.json").read_text("utf-8"))["run_summary"]
+    assert summary["skipped_completed_tasks"] == 1
+    assert summary["tasks_executed_this_run"] == 3
+    assert summary["duplicate_execution_task_count"] == 0
 
 
 def test_small_run_writes_all_artifacts_and_recomputes(tmp_path: Path) -> None:

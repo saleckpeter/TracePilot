@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import shlex
 import sys
 from typing import Any
 
@@ -16,6 +17,7 @@ from .experiment_runner import (
     ExperimentRuntimeMismatch,
     SimulatedInterruption,
     print_batch_summary,
+    resolve_experiment_dir,
     run_experiment,
 )
 from .models import LiveModelConfigurationError
@@ -167,6 +169,13 @@ def handle_experiment_command(args: argparse.Namespace, parser: argparse.Argumen
         except (OSError, ValueError) as error:
             parser.error(f"cannot load experiment config: {error}")
             raise
+        # A saved run captures past operations, not authorization to retry
+        # pending requests, interrupt again, or resume without an explicit flag.
+        if config.experiment_id and args.config.resolve() == (resolve_experiment_dir(config) / "config.json").resolve():
+            config = config.model_copy(update={
+                "interrupt_after_tasks": None, "resume": False, "dry_run": False,
+                "retry_pending": False, "retry_failed": False, "retry_task_id": None,
+            })
         config = _apply_cli_overrides(config, args, parser)
     else:
         provider = args.provider or "offline"
@@ -223,22 +232,18 @@ def handle_experiment_command(args: argparse.Namespace, parser: argparse.Argumen
             retrieval_eval_path=args.retrieval_eval,
             retrieval_top_k=args.retrieval_top_k if args.retrieval_top_k is not None else 5,
         )
+    if not config.resume and not config.experiment_id:
+        config = config.model_copy(update={"experiment_id": config.effective_experiment_id})
     try:
         result = run_experiment(config)
     except SimulatedInterruption as error:
         experiment_id = config.effective_experiment_id
         print(f"SIMULATED INTERRUPTION: {error}", file=sys.stderr)
         print(f"Experiment ID: {experiment_id}", file=sys.stderr)
-        if args.config:
-            resume_command = (
-                f"python scripts/tracepilot.py experiment --config {args.config} --resume"
-            )
-        else:
-            resume_command = (
-                f"python scripts/tracepilot.py experiment --experiment-id {experiment_id} "
-                f"--output-dir {config.output_dir} --resume "
-                "# 再加上本次相同的 --provider/--model/--dataset 等选项"
-            )
+        saved = resolve_experiment_dir(config) / "config.json"
+        resume_command = (
+            f"python scripts/tracepilot.py experiment --config {shlex.quote(saved.as_posix())} --resume"
+        )
         print(f"Journal preserved. Resume with: {resume_command}", file=sys.stderr)
         return 130
     except (

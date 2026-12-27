@@ -851,7 +851,7 @@ def _should_schedule(
     return False, f"terminal_status:{status}"
 
 
-def _resolve_experiment_dir(config: ExperimentConfig) -> Path:
+def resolve_experiment_dir(config: ExperimentConfig) -> Path:
     root = Path(config.output_dir).expanduser()
     if not root.is_absolute():
         root = PROJECT_ROOT / root
@@ -1081,7 +1081,7 @@ def run_experiment(config: ExperimentConfig) -> dict[str, Any]:
     plan = build_plan(config, bundle)
     runtime_lock = build_runtime_lock(config, bundle)
     experiment_id = config.effective_experiment_id
-    experiment_dir = _resolve_experiment_dir(config)
+    experiment_dir = resolve_experiment_dir(config)
     if config.resume:
         if not experiment_dir.is_dir() or not any(experiment_dir.iterdir()):
             raise ExperimentRecoveryError(
