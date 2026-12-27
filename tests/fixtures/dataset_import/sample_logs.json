@@ -1,0 +1,26 @@
+{
+  "records": [
+    {
+      "event_id": "JSON-3001",
+      "timestamp": "2026-12-01T12:00:00Z",
+      "host": "idp-01",
+      "user": "erin",
+      "ip": "192.0.2.40",
+      "source": "Identity",
+      "event_code": "4624",
+      "message": "账号通过受管 VPN 登录。",
+      "details": {"auth_result": "success", "managed_vpn": true, "mfa_success": true, "pair_id": "must-not-leak-pair"}
+    },
+    {
+      "event_id": "JSON-3002",
+      "timestamp": "2026-12-01T12:05:00Z",
+      "host": "idp-01",
+      "user": "erin",
+      "ip": "192.0.2.40",
+      "source": "Identity",
+      "event_code": "4624",
+      "message": "账号第二次登录并访问资源。",
+      "details": {"auth_result": "success", "managed_vpn": true, "mfa_success": true, "resource_access": "normal"}
+    }
+  ]
+}

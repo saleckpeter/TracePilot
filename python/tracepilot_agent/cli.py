@@ -76,6 +76,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     retrieval.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     retrieval.add_argument("--top-k", type=int, choices=range(3, 9), default=3)
+
+    from .experiment_cli import add_experiment_subcommands
+
+    add_experiment_subcommands(subparsers)
     return parser
 
 
@@ -130,6 +134,16 @@ def main() -> int:
                 f"ood_false_recall={metrics['out_of_domain_false_recall_rate']:.2%}"
             )
         return 0
+
+    if args.command == "experiment":
+        from .experiment_cli import handle_experiment_command
+
+        return handle_experiment_command(args, parser)
+
+    if args.command == "recompute-experiment":
+        from .experiment_cli import handle_recompute_command
+
+        return handle_recompute_command(args)
 
     agent = InvestigationAgent()
 

@@ -1,0 +1,28 @@
+{
+  "experiment_id": "p0-offline-drill",
+  "dataset": "contrastive",
+  "pair_limit": 2,
+  "models": [
+    {
+      "alias": "sim-a-balanced",
+      "provider": "simulated",
+      "model": "sim-balanced",
+      "simulation_behavior": "offline",
+      "simulation_usage": "complete"
+    },
+    {
+      "alias": "sim-b-cautious",
+      "provider": "simulated",
+      "model": "sim-cautious",
+      "simulation_behavior": "always_suspicious",
+      "simulation_usage": "with_cache_reasoning"
+    }
+  ],
+  "repeats": 2,
+  "concurrency": 1,
+  "timeout_seconds": 30,
+  "max_retries": 1,
+  "seed": 20261225,
+  "output_dir": "output/evaluations",
+  "retrieval_top_k": 5
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": "tracepilot-split-manifest/1.0",
+  "dataset_id": "legacy-benchmark-v1",
+  "generated_at": "2026-12-25T05:44:44.146355+00:00",
+  "seed": 20261225,
+  "algorithm": "Union cases by contrastive pair, event_chain_id/source_file/scenario_family, exact duplicates and Jaccard near-duplicates >= threshold; sort group keys by sha256(f'{seed}:{group_key}'); assign contiguous ratio counts with every split non-empty.",
+  "near_duplicate_threshold": 0.92,
+  "ratios": {
+    "dev": 0.6,
+    "validation": 0.2,
+    "holdout": 0.2
+  },
+  "source": {
+    "cases_path": "benchmark.json",
+    "cases_sha256": "4cd280190adeb676c628d2961b2b0bf20bc72ff5f86939d587c6574e707de09e",
+    "labels_path": null,
+    "labels_sha256": null
+  },
+  "grouping": {
+    "basis": [
+      "pair_id (both sides always together)",
+      "event_chain_id",
+      "source_file",
+      "scenario_family",
+      "exact_duplicate",
+      "near_duplicate"
+    ],
+    "case_to_group": {
+      "ALT-PY-001": "G-0001",
+      "ALT-PY-002": "G-0002",
+      "ALT-PY-003": "G-0003",
+      "ALT-PY-004": "G-0004",
+      "ALT-PY-005": "G-0005",
+      "ALT-PY-006": "G-0006",
+      "ALT-PY-007": "G-0007",
+      "ALT-PY-008": "G-0008",
+      "ALT-PY-009": "G-0009",
+      "ALT-PY-010": "G-0010",
+      "ALT-PY-011": "G-0011",
+      "ALT-PY-012": "G-0012"
+    },
+    "groups": [
+      {
+        "group_key": "G-0001",
+        "case_ids": [
+          "ALT-PY-001"
+        ]
+      },
+      {
+        "group_key": "G-0002",
+        "case_ids": [
+          "ALT-PY-002"
+        ]
+      },
+      {
+        "group_key": "G-0003",
+        "case_ids": [
+          "ALT-PY-003"
+        ]
+      },
+      {
+        "group_key": "G-0004",
+        "case_ids": [
+          "ALT-PY-004"
+        ]
+      },
+      {
+        "group_key": "G-0005",
+        "case_ids": [
+          "ALT-PY-005"
+        ]
+      },
+      {
+        "group_key": "G-0006",
+        "case_ids": [
+          "ALT-PY-006"
+        ]
+      },
+      {
+        "group_key": "G-0007",
+        "case_ids": [
+          "ALT-PY-007"
+        ]
+      },
+      {
+        "group_key": "G-0008",
+        "case_ids": [
+          "ALT-PY-008"
+        ]
+      },
+      {
+        "group_key": "G-0009",
+        "case_ids": [
+          "ALT-PY-009"
+        ]
+      },
+      {
+        "group_key": "G-0010",
+        "case_ids": [
+          "ALT-PY-010"
+        ]
+      },
+      {
+        "group_key": "G-0011",
+        "case_ids": [
+          "ALT-PY-011"
+        ]
+      },
+      {
+        "group_key": "G-0012",
+        "case_ids": [
+          "ALT-PY-012"
+        ]
+      }
+    ]
+  },
+  "splits": {
+    "dev": {
+      "case_ids": [
+        "ALT-PY-002",
+        "ALT-PY-004",
+        "ALT-PY-005",
+        "ALT-PY-006",
+        "ALT-PY-008",
+        "ALT-PY-009",
+        "ALT-PY-011",
+        "ALT-PY-012"
+      ],
+      "group_keys": [
+        "G-0002",
+        "G-0004",
+        "G-0005",
+        "G-0006",
+        "G-0008",
+        "G-0009",
+        "G-0011",
+        "G-0012"
+      ]
+    },
+    "validation": {
+      "case_ids": [
+        "ALT-PY-001",
+        "ALT-PY-007"
+      ],
+      "group_keys": [
+        "G-0001",
+        "G-0007"
+      ]
+    },
+    "holdout": {
+      "case_ids": [
+        "ALT-PY-003",
+        "ALT-PY-010"
+      ],
+      "group_keys": [
+        "G-0003",
+        "G-0010"
+      ]
+    }
+  },
+  "checks": {
+    "case_count": 12,
+    "group_count": 12,
+    "all_cases_assigned_once": true,
+    "all_splits_non_empty": true,
+    "pair_count": 0,
+    "pair_integrity": true,
+    "cross_split_pair_count": 0,
+    "cross_split_near_duplicate_count": 0,
+    "cross_split_exact_duplicate_count": 0,
+    "exact_duplicate_groups": [],
+    "near_duplicate_pairs": []
+  },
+  "eligibility": {
+    "labels_review_status": "unavailable",
+    "formal_classification_available": false,
+    "note": "Existing regression labels are still provisional (contrastive: draft_unreviewed / mapped to draft; legacy: draft benchmark labels). This partition is an engineering split, not an independent approved holdout or evidence of model quality."
+  }
+}

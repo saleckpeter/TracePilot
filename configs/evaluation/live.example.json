@@ -1,0 +1,31 @@
+{
+  "_notice": "TEMPLATE ONLY. Do not execute until labels are human-approved, a frozen holdout is fixed, and a budget/rate card is reviewed. Credentials are read from environment variables and never stored here.",
+  "experiment_id": "replace-with-approved-holdout-run",
+  "dataset": "custom",
+  "dataset_path": "path/to/frozen/unlabelled-holdout-cases.json",
+  "annotations_path": "path/to/approved-annotations.json",
+  "pairs_path": "path/to/optional-pairs.json",
+  "split_manifest": "path/to/frozen-split-manifest.json",
+  "split": "holdout",
+  "models": [
+    {
+      "alias": "replace-with-reported-model-alias",
+      "provider": "live",
+      "model": "REPLACE_WITH_FIXED_VENDOR_MODEL_ID",
+      "temperature": 0.0,
+      "thinking_mode": "default",
+      "seed": 20261225,
+      "base_url": "https://example.invalid/v1",
+      "api_key_env": "TRACEPILOT_API_KEY"
+    }
+  ],
+  "repeats": 3,
+  "concurrency": 1,
+  "timeout_seconds": 120,
+  "max_retries": 2,
+  "max_output_tokens": 1200,
+  "seed": 20261225,
+  "output_dir": "output/evaluations",
+  "pricing_path": "configs/evaluation/pricing.example.json",
+  "retrieval_top_k": 5
+}

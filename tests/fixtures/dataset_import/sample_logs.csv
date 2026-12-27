@@ -1,0 +1,4 @@
+event_id,timestamp,host,user,ip,source,event_code,message,details_json,label,expected_verdict
+CSV-2001,2026-12-01T11:00:00Z,ops-01,charlie,192.0.2.30,EDR,1,计划任务启动签名清理程序。,"{""process_name"": ""cleanup.exe"", ""signed_process"": true, ""approved"": false}",malicious,benign
+CSV-2002,2026-12-01T11:03:00Z,ops-01,charlie,192.0.2.30,DLP,11,清理程序上传摘要文件。,"{""bytes_out"": 2048, ""sensitive_content"": false, ""ground_truth"": ""MUST_NOT_LEAK""}",malicious,benign
+CSV-2003,2026-12-01T11:01:00Z,ops-02,dana,192.0.2.31,EDR,1,其他主机的记录。,"{""process_name"": ""other.exe""}",benign,benign

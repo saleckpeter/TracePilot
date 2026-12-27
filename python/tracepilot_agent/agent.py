@@ -437,6 +437,8 @@ class InvestigationAgent:
         budget_seconds: float | None = None,
         max_tool_calls: int | None = None,
         allow_repair: bool = True,
+        chat_model: Any | None = None,
+        model_name: str | None = None,
     ) -> AgentRunResult:
         selected_provider = self._resolve_provider(provider)
         case = self.repository.get(alert_id)
@@ -459,7 +461,13 @@ class InvestigationAgent:
             bound_alert_id=alert_id,
             include_rag=use_rag,
         )
-        model = build_chat_model(selected_provider)  # type: ignore[arg-type]
+        # ``chat_model`` is an optional compatibility seam for the evaluation
+        # harness. Existing callers keep the original provider-based behavior.
+        model = (
+            chat_model
+            if chat_model is not None
+            else build_chat_model(selected_provider)  # type: ignore[arg-type]
+        )
         agent = create_agent(
             model=model,
             tools=tools,
@@ -467,7 +475,7 @@ class InvestigationAgent:
             name="tracepilot_triage_agent",
         )
         available_tools = tuple(tool.name for tool in tools)
-        model_name = self._model_name(selected_provider)
+        model_name = model_name or self._model_name(selected_provider)
 
         conversation = [
             HumanMessage(
@@ -665,15 +673,21 @@ class InvestigationAgent:
         alert_id: str,
         *,
         provider: Literal["offline", "live"] | None = None,
+        chat_model: Any | None = None,
+        model_name: str | None = None,
     ) -> AgentRunResult:
         selected_provider = self._resolve_provider(provider)
         case = self.repository.get(alert_id)
         if selected_provider == "offline":
-            model = OfflineTriageChatModel(mode="alert_only")
-            model_name = "offline-alert-only"
+            model = (
+                chat_model
+                if chat_model is not None
+                else OfflineTriageChatModel(mode="alert_only")
+            )
+            model_name = model_name or "offline-alert-only"
         else:
-            model = build_chat_model("live")
-            model_name = os.getenv("TRACEPILOT_MODEL", "live-model")
+            model = chat_model if chat_model is not None else build_chat_model("live")
+            model_name = model_name or os.getenv("TRACEPILOT_MODEL", "live-model")
 
         started = time.perf_counter()
         try:

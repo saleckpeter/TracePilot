@@ -1,0 +1,19 @@
+{
+  "_notice": "ILLUSTRATIVE CONFIG ONLY - these are not vendor quotes. Replace every source, date, currency, timezone and rate with a reviewed rate card before any real run.",
+  "schema_version": "tracepilot-pricing/1.0",
+  "rules": [
+    {
+      "model": "REPLACE_WITH_FIXED_VENDOR_MODEL_ID",
+      "currency": "USD",
+      "effective_date": "2026-12-25",
+      "timezone": "UTC",
+      "source": "ILLUSTRATIVE ONLY - replace with the reviewed provider rate card URL or file reference",
+      "input_per_million": 0.1,
+      "output_per_million": 0.2,
+      "cache_hit_per_million": 0.01,
+      "cache_miss_per_million": 0.1,
+      "time_windows": [],
+      "notes": "Test/illustration values only; not a real price quote."
+    }
+  ]
+}

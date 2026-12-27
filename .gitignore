@@ -43,3 +43,6 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# The JSONL importer test fixture is source, not generated log output.
+!tests/fixtures/dataset_import/sample_logs.jsonl

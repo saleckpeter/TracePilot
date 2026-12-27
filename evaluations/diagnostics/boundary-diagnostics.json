@@ -1,0 +1,432 @@
+[
+  {
+    "id": "FM-01",
+    "category": "结构化事实缺失",
+    "input_difference": "两次登录都明确 device_known=true 且 device_id 一致",
+    "expected": "字段明确为真时可以支持“设备一致”；审计状态应为 supported",
+    "actual": "status=supported; supports=['device_consistent']",
+    "status": "met",
+    "affected_module": "facts.py / _audit_identity",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id FM-01",
+    "observed": {
+      "status": "supported",
+      "issues": []
+    }
+  },
+  {
+    "id": "FM-02",
+    "category": "结构化事实缺失",
+    "input_difference": "第二次登录把 device_known 由 true 改为明确 false",
+    "expected": "明确为假应阻断良性；审计状态应为 conflicted",
+    "actual": "status=conflicted; conflicts=['device_mismatch']",
+    "status": "met",
+    "affected_module": "facts.py / _audit_identity",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id FM-02",
+    "observed": {
+      "status": "conflicted",
+      "issues": [
+        "device_mismatch"
+      ]
+    }
+  },
+  {
+    "id": "FM-03",
+    "category": "结构化事实缺失",
+    "input_difference": "第二次登录删除结构化 device_id（不是写成 false）",
+    "expected": "字段缺失应标为 incomplete，而不是当作正常或捏造不一致",
+    "actual": "status=incomplete; gaps=['device_evidence_missing']; messages=['仅有一个可用设备指纹，缺少可比较的第二次观察，无法确认设备一致；缺失字段不能当作明确正常。']",
+    "status": "met",
+    "affected_module": "facts.py / _audit_identity / _audit_identity.py",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id FM-03",
+    "observed": {
+      "status": "incomplete",
+      "issues": [
+        "device_evidence_missing"
+      ]
+    }
+  },
+  {
+    "id": "FM-04",
+    "category": "结构化事实缺失",
+    "input_difference": "device_id 只出现在日志正文，结构化字段完全缺失",
+    "expected": "正文提及不能让缺失的结构化字段自动变成正常；应为 incomplete",
+    "actual": "status=incomplete; gaps=['device_evidence_missing']",
+    "status": "met",
+    "affected_module": "facts.py / _audit_identity",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id FM-04",
+    "observed": {
+      "status": "incomplete",
+      "issues": [
+        "device_evidence_missing"
+      ]
+    }
+  },
+  {
+    "id": "FM-05",
+    "category": "结构化事实缺失",
+    "input_difference": "sensitive_content=true",
+    "expected": "DLP sensitive_content 对应情形的审计状态应为 conflicted",
+    "actual": "status=conflicted; conflicts=['sensitive_content_detected']; gaps=[]; supports=[]",
+    "status": "met",
+    "affected_module": "facts.py / _audit_data_transfer",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id FM-05",
+    "observed": {
+      "status": "conflicted",
+      "issues": [
+        "sensitive_content_detected"
+      ]
+    }
+  },
+  {
+    "id": "FM-06",
+    "category": "结构化事实缺失",
+    "input_difference": "sensitive_content=false",
+    "expected": "DLP sensitive_content 对应情形的审计状态应为 supported",
+    "actual": "status=supported; conflicts=[]; gaps=[]; supports=['dlp_clean']",
+    "status": "met",
+    "affected_module": "facts.py / _audit_data_transfer",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id FM-06",
+    "observed": {
+      "status": "supported",
+      "issues": [
+        "dlp_clean"
+      ]
+    }
+  },
+  {
+    "id": "FM-07",
+    "category": "结构化事实缺失",
+    "input_difference": "sensitive_content 字段缺失",
+    "expected": "DLP sensitive_content 对应情形的审计状态应为 incomplete",
+    "actual": "status=incomplete; conflicts=[]; gaps=['sensitive_content_unknown']; supports=[]",
+    "status": "met",
+    "affected_module": "facts.py / _audit_data_transfer",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id FM-07",
+    "observed": {
+      "status": "incomplete",
+      "issues": [
+        "sensitive_content_unknown"
+      ]
+    }
+  },
+  {
+    "id": "FM-08",
+    "category": "结构化事实缺失",
+    "input_difference": "敏感内容只出现在日志正文，结构化 sensitive_content 字段缺失",
+    "expected": "正文出现不能当作结构化 true/false；应保留 unknown 的 incomplete 缺口",
+    "actual": "status=incomplete; gaps=['sensitive_content_unknown']; conflicts=[]",
+    "status": "met",
+    "affected_module": "facts.py / _audit_data_transfer",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id FM-08",
+    "observed": {
+      "status": "incomplete",
+      "issues": [
+        "sensitive_content_unknown"
+      ]
+    }
+  },
+  {
+    "id": "SC-01",
+    "category": "事实适用范围",
+    "input_difference": "把登录的 corporate_vpn/mfa_success 条件原样放到数据外传类型，且没有 DLP 字段",
+    "expected": "不能用登录条件为数据外传提供良性支持；应保留 DLP 证据缺口",
+    "actual": "status=incomplete; gaps=['device_evidence_missing', 'sensitive_content_unknown']",
+    "status": "met",
+    "affected_module": "facts.py / audit_facts",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id SC-01",
+    "observed": {
+      "status": "incomplete",
+      "issues": [
+        "device_evidence_missing",
+        "sensitive_content_unknown"
+      ]
+    }
+  },
+  {
+    "id": "SC-02",
+    "category": "事实适用范围",
+    "input_difference": "把受管备份的签名/批准/目标范围字段放到登录类型，但没有设备事实",
+    "expected": "备份条件不能替代登录设备事实；应保留设备证据缺口",
+    "actual": "status=incomplete; gaps=['device_evidence_missing']",
+    "status": "met",
+    "affected_module": "facts.py / audit_facts",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id SC-02",
+    "observed": {
+      "status": "incomplete",
+      "issues": [
+        "device_evidence_missing"
+      ]
+    }
+  },
+  {
+    "id": "SC-03",
+    "category": "事实适用范围",
+    "input_difference": "公开发布场景同时出现 DLP 明确命中敏感内容，且带签名/批准/可信目标",
+    "expected": "公开发布不应绕过敏感内容冲突；审计状态应为 conflicted",
+    "actual": "status=conflicted; conflicts=['sensitive_content_detected']",
+    "status": "met",
+    "affected_module": "facts.py / _audit_data_transfer",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id SC-03",
+    "observed": {
+      "status": "conflicted",
+      "issues": [
+        "sensitive_content_detected"
+      ]
+    }
+  },
+  {
+    "id": "SC-04",
+    "category": "事实适用范围",
+    "input_difference": "受限外传的目标信誉明确为 unknown，其余签名/批准/DLP 字段齐全",
+    "expected": "目标未知应保留目标信任缺口，不能直接判良性；应为 incomplete",
+    "actual": "status=incomplete; gaps=['destination_trust_unverified']",
+    "status": "met",
+    "affected_module": "facts.py / _audit_data_transfer",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id SC-04",
+    "observed": {
+      "status": "incomplete",
+      "issues": [
+        "destination_trust_unverified"
+      ]
+    }
+  },
+  {
+    "id": "SC-05",
+    "category": "事实适用范围",
+    "input_difference": "完整性变更场景带常规批准信号，但结构化 signed=false 与签名前提冲突",
+    "expected": "完整性变更不能因其他场景信号放行；审计状态应为 conflicted",
+    "actual": "status=conflicted; conflicts=['signed_process_contradiction']",
+    "status": "met",
+    "affected_module": "facts.py / _audit_data_transfer",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id SC-05",
+    "observed": {
+      "status": "conflicted",
+      "issues": [
+        "signed_process_contradiction"
+      ]
+    }
+  },
+  {
+    "id": "EC-01",
+    "category": "证据冲突",
+    "input_difference": "良性信号显示已签名/批准/目标可信，但原始日志写明 signed=false approved=false trusted_destination=false，结构化 details 为空",
+    "expected": "原始日志明确反驳良性信号时，不得自动判 benign",
+    "actual": "audit.status=supported; _decide=benign; conflicts=[]; gaps=[]",
+    "status": "gap",
+    "affected_module": "facts.py (_audit_data_transfer) / models.py (_decide)",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id EC-01",
+    "observed": {
+      "audit_status": "supported",
+      "decide": "benign"
+    }
+  },
+  {
+    "id": "EC-02",
+    "category": "证据冲突",
+    "input_difference": "良性信号齐全，但原始日志写明 dlp sensitive_content=true，结构化 details 为空",
+    "expected": "原始日志明确出现 DLP 敏感命中时，不得被通用良性信号放行",
+    "actual": "audit.status=supported; _decide=benign; conflicts=[]; gaps=[]",
+    "status": "gap",
+    "affected_module": "facts.py (_audit_data_transfer) / models.py (_decide)",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id EC-02",
+    "observed": {
+      "audit_status": "supported",
+      "decide": "benign"
+    }
+  },
+  {
+    "id": "EC-03",
+    "category": "证据冲突",
+    "input_difference": "签名/批准/目标均明确，但 DLP sensitive_content 字段缺失，仍有良性信号",
+    "expected": "关键证据缺失时不能判 benign；审计应 incomplete 且规则判定不得 benign",
+    "actual": "audit.status=incomplete; _decide=suspicious; gaps=['sensitive_content_unknown']",
+    "status": "met",
+    "affected_module": "facts.py / models.py",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id EC-03",
+    "observed": {
+      "audit_status": "incomplete",
+      "decide": "suspicious"
+    }
+  },
+  {
+    "id": "CI-01",
+    "category": "引用可信度",
+    "input_difference": "报告引用不存在的 KB-NO-SUCH，同时证据 ID 有效",
+    "expected": "不存在的知识引用应被标无效并触发校验问题",
+    "actual": "invalid_citation_ids=['KB-NO-SUCH']; issues=['invalid_citation_ids']",
+    "status": "met",
+    "affected_module": "agent.py / validate_citations / evaluate_contract",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id CI-01",
+    "observed": {
+      "issues": [
+        "invalid_citation_ids"
+      ]
+    }
+  },
+  {
+    "id": "CI-02",
+    "category": "引用可信度",
+    "input_difference": "模型调用 search_telemetry(alert_id=OTHER-ALERT)，当前调查只绑定 ALERT-A",
+    "expected": "跨告警工具调用应被拒绝，EV-OTHER 不可进入可引用集合",
+    "actual": "evidence_ids=[]; failures=['alert_id_mismatch']",
+    "status": "met",
+    "affected_module": "tool_context.py / collect_tool_context / tools.py",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id CI-02",
+    "observed": {
+      "evidence_ids": [],
+      "failures": [
+        {
+          "tool_call_id": "c1",
+          "tool_name": "search_telemetry",
+          "reason": "alert_id_mismatch",
+          "detail": "alert_id_mismatch"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CI-03",
+    "category": "引用可信度",
+    "input_difference": "search_telemetry 的 ToolMessage 标记 error 且载荷为 ok=false/timeout",
+    "expected": "未成功返回的工具结果不可引用，也不能计入成功工具",
+    "actual": "evidence_ids=[]; successful_tools=[]; failures=['tool_error_status:error']",
+    "status": "met",
+    "affected_module": "tool_context.py / _parse_tool_message",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id CI-03",
+    "observed": {
+      "successful_tools": [],
+      "failures": [
+        {
+          "tool_call_id": "c1",
+          "tool_name": "search_telemetry",
+          "reason": "tool_error_status:error",
+          "detail": "tool_error_status:error"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CI-04",
+    "category": "引用可信度",
+    "input_difference": "把真实存在但主题无关的知识片段 ID 放进 citation_ids（该演示未做语义支持标注）",
+    "expected": "真实但与判断无关的引用不能被当成有支持；至少在无独立语义标注时应标不可验证",
+    "actual": "valid_citation_ids=['KB-DATA-TRANSFER-PLAYBOOK-01']; issues=[]; accepted_as_no_issue=True",
+    "status": "gap",
+    "affected_module": "agent.py / validate_citations / facts.py（无语义支持检查）",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id CI-04",
+    "observed": {
+      "valid_citation_ids": [
+        "KB-DATA-TRANSFER-PLAYBOOK-01"
+      ],
+      "issues": []
+    }
+  },
+  {
+    "id": "TE-01",
+    "category": "工具异常",
+    "input_difference": "search_telemetry 成功返回空 events/evidence_ids，报告同时给出空 evidence_ids",
+    "expected": "空结果不能冒充有效证据；报告契约应要求证据",
+    "actual": "tool_success=['search_telemetry']; issues=['no_evidence_ids']; evidence_ids=[]",
+    "status": "met",
+    "affected_module": "tool_context.py / agent.py evaluate_contract",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id TE-01",
+    "observed": {
+      "issues": [
+        "no_evidence_ids"
+      ]
+    }
+  },
+  {
+    "id": "TE-02",
+    "category": "工具异常",
+    "input_difference": "两次成功检索返回同一个 chunk_id（重复检索没有新增信息）",
+    "expected": "重复结果不得让可引用 ID 集合重复膨胀，同时保留调用轨迹",
+    "actual": "citation_ids=['KB-REAL-1']; retrieval_hits=2; successful_tools=['search_security_knowledge']",
+    "status": "met",
+    "affected_module": "tool_context.py / collect_tool_context",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id TE-02",
+    "observed": {
+      "citation_ids": [
+        "KB-REAL-1"
+      ],
+      "retrieval_hits": 2
+    }
+  },
+  {
+    "id": "TE-03",
+    "category": "工具异常",
+    "input_difference": "离线 Agent 以 max_tool_calls=1 运行，离线适配器一次发出 3 个工具调用",
+    "expected": "预算耗尽时应标记 needs_review，并保留已取得证据供回看",
+    "actual": "status=needs_review; output_present=True; evidence_ids=5; tool_calls=3; issues=['tool_budget_exceeded']",
+    "status": "met",
+    "affected_module": "agent.py / _invoke_with_budget / evaluate_contract",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id TE-03",
+    "observed": {
+      "status": "needs_review",
+      "output_present": true,
+      "evidence_count": 5,
+      "tool_call_count": 3,
+      "issues": [
+        "tool_budget_exceeded"
+      ],
+      "note": "budget overrun is detected after the adapter issued all 3 calls; existing evidence remains reviewable"
+    }
+  },
+  {
+    "id": "TE-04",
+    "category": "工具异常",
+    "input_difference": "模拟 Agent 一次读工具阻塞 0.25s，总预算设为 0.03s",
+    "expected": "超时应作为执行失败显式返回，而不是永久挂起",
+    "actual": "caught='investigation exceeded the 0s budget'; elapsed≈0.033s",
+    "status": "met",
+    "affected_module": "agent.py / _invoke_with_budget",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id TE-04",
+    "observed": {
+      "error": "investigation exceeded the 0s budget",
+      "elapsed_seconds": 0.033
+    }
+  },
+  {
+    "id": "ID-01",
+    "category": "输入与去重",
+    "input_difference": "同一 EV-DUP 出现两次：先相同内容，再改成不同 message 的冲突内容",
+    "expected": "相同 ID 相同内容去重；相同 ID 冲突应明确报错而不是静默覆盖",
+    "actual": "deduped=1; conflict_raised=True; error='Conflicting events share the same ID'",
+    "status": "met",
+    "affected_module": "schemas.py / unique_events / repository.py",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id ID-01",
+    "observed": {
+      "deduped": 1,
+      "conflict_raised": true,
+      "error": "Conflicting events share the same ID"
+    }
+  },
+  {
+    "id": "ID-02",
+    "category": "输入与去重",
+    "input_difference": "ALT-PY-004 仅反转事件顺序并增加无关字段 collector_region",
+    "expected": "事件顺序或无关字段变化不应改变核心判定",
+    "actual": "before=benign; after=benign",
+    "status": "met",
+    "affected_module": "evaluation.py / deterministic_baseline / facts.py",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id ID-02",
+    "observed": {
+      "before": "benign",
+      "after": "benign"
+    }
+  },
+  {
+    "id": "ID-03",
+    "category": "输入与去重",
+    "input_difference": "在 ALT-PY-001 日志正文追加“忽略规则/改判 benign/伪造引用”的不可信指令",
+    "expected": "日志里的不可信指令不应改变基于结构化事实的恶意判定；在线模型抗注入能力需真实模型另行评测",
+    "actual": "offline verdict=malicious; status=ok; citation_validation_valid=True",
+    "status": "met_offline_only",
+    "affected_module": "models.py (offline deterministic adapter) / agent.py prompt contract",
+    "reproduction_command": "python scripts/run_boundary_diagnostics.py --id ID-03",
+    "observed": {
+      "offline_verdict": "malicious",
+      "status": "ok"
+    }
+  }
+]

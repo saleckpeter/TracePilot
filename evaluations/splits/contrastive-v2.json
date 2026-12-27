@@ -1,0 +1,272 @@
+{
+  "schema_version": "tracepilot-split-manifest/1.0",
+  "dataset_id": "tracepilot-contrastive-v2",
+  "generated_at": "2026-12-25T05:44:43.363127+00:00",
+  "seed": 20261225,
+  "algorithm": "Union cases by contrastive pair, event_chain_id/source_file/scenario_family, exact duplicates and Jaccard near-duplicates >= threshold; sort group keys by sha256(f'{seed}:{group_key}'); assign contiguous ratio counts with every split non-empty.",
+  "near_duplicate_threshold": 0.92,
+  "ratios": {
+    "dev": 0.6,
+    "validation": 0.2,
+    "holdout": 0.2
+  },
+  "source": {
+    "cases_path": "cases.json",
+    "cases_sha256": "d21bd22dfe219dbbfdc3a489e0e1a90fd95dab711ff191163d3279415f68dd6f",
+    "labels_path": "labels.json",
+    "labels_sha256": "65c6d14289c8a5e65226a968a9c0484e93739682fd59e6890a58d963c96d119d"
+  },
+  "grouping": {
+    "basis": [
+      "pair_id (both sides always together)",
+      "event_chain_id",
+      "source_file",
+      "scenario_family",
+      "exact_duplicate",
+      "near_duplicate"
+    ],
+    "case_to_group": {
+      "TP-059a183f5ef6e": "G-0001",
+      "TP-f5911fc4503c1": "G-0001",
+      "TP-0a13b8205a539": "G-0002",
+      "TP-d87d013786214": "G-0002",
+      "TP-1ab1e4143bfe2": "G-0003",
+      "TP-a075dbf48ea46": "G-0003",
+      "TP-92752f21da454": "G-0004",
+      "TP-1e8d892b39d3f": "G-0004",
+      "TP-4064b48713bff": "G-0005",
+      "TP-2bd9f67869067": "G-0005",
+      "TP-3665ff861a72e": "G-0006",
+      "TP-5be959369ae53": "G-0006",
+      "TP-461eaa696317b": "G-0007",
+      "TP-8d923f941e969": "G-0007",
+      "TP-4a542a215c0fe": "G-0008",
+      "TP-c061757be8410": "G-0008",
+      "TP-f6b0d976be267": "G-0009",
+      "TP-4d7d0bbefaf2f": "G-0009",
+      "TP-79851658cff60": "G-0010",
+      "TP-8eebacbd9838a": "G-0010",
+      "TP-a03ab137c92cd": "G-0011",
+      "TP-7e053df29b22d": "G-0011",
+      "TP-aa17f81f9b715": "G-0012",
+      "TP-8ca01aaecf795": "G-0012"
+    },
+    "groups": [
+      {
+        "group_key": "G-0001",
+        "case_ids": [
+          "TP-059a183f5ef6e",
+          "TP-f5911fc4503c1"
+        ]
+      },
+      {
+        "group_key": "G-0002",
+        "case_ids": [
+          "TP-0a13b8205a539",
+          "TP-d87d013786214"
+        ]
+      },
+      {
+        "group_key": "G-0003",
+        "case_ids": [
+          "TP-1ab1e4143bfe2",
+          "TP-a075dbf48ea46"
+        ]
+      },
+      {
+        "group_key": "G-0004",
+        "case_ids": [
+          "TP-1e8d892b39d3f",
+          "TP-92752f21da454"
+        ]
+      },
+      {
+        "group_key": "G-0005",
+        "case_ids": [
+          "TP-2bd9f67869067",
+          "TP-4064b48713bff"
+        ]
+      },
+      {
+        "group_key": "G-0006",
+        "case_ids": [
+          "TP-3665ff861a72e",
+          "TP-5be959369ae53"
+        ]
+      },
+      {
+        "group_key": "G-0007",
+        "case_ids": [
+          "TP-461eaa696317b",
+          "TP-8d923f941e969"
+        ]
+      },
+      {
+        "group_key": "G-0008",
+        "case_ids": [
+          "TP-4a542a215c0fe",
+          "TP-c061757be8410"
+        ]
+      },
+      {
+        "group_key": "G-0009",
+        "case_ids": [
+          "TP-4d7d0bbefaf2f",
+          "TP-f6b0d976be267"
+        ]
+      },
+      {
+        "group_key": "G-0010",
+        "case_ids": [
+          "TP-79851658cff60",
+          "TP-8eebacbd9838a"
+        ]
+      },
+      {
+        "group_key": "G-0011",
+        "case_ids": [
+          "TP-7e053df29b22d",
+          "TP-a03ab137c92cd"
+        ]
+      },
+      {
+        "group_key": "G-0012",
+        "case_ids": [
+          "TP-8ca01aaecf795",
+          "TP-aa17f81f9b715"
+        ]
+      }
+    ]
+  },
+  "splits": {
+    "dev": {
+      "case_ids": [
+        "TP-0a13b8205a539",
+        "TP-1e8d892b39d3f",
+        "TP-2bd9f67869067",
+        "TP-3665ff861a72e",
+        "TP-4064b48713bff",
+        "TP-4a542a215c0fe",
+        "TP-4d7d0bbefaf2f",
+        "TP-5be959369ae53",
+        "TP-7e053df29b22d",
+        "TP-8ca01aaecf795",
+        "TP-92752f21da454",
+        "TP-a03ab137c92cd",
+        "TP-aa17f81f9b715",
+        "TP-c061757be8410",
+        "TP-d87d013786214",
+        "TP-f6b0d976be267"
+      ],
+      "group_keys": [
+        "G-0002",
+        "G-0004",
+        "G-0005",
+        "G-0006",
+        "G-0008",
+        "G-0009",
+        "G-0011",
+        "G-0012"
+      ]
+    },
+    "validation": {
+      "case_ids": [
+        "TP-059a183f5ef6e",
+        "TP-461eaa696317b",
+        "TP-8d923f941e969",
+        "TP-f5911fc4503c1"
+      ],
+      "group_keys": [
+        "G-0001",
+        "G-0007"
+      ]
+    },
+    "holdout": {
+      "case_ids": [
+        "TP-1ab1e4143bfe2",
+        "TP-79851658cff60",
+        "TP-8eebacbd9838a",
+        "TP-a075dbf48ea46"
+      ],
+      "group_keys": [
+        "G-0003",
+        "G-0010"
+      ]
+    }
+  },
+  "checks": {
+    "case_count": 24,
+    "group_count": 12,
+    "all_cases_assigned_once": true,
+    "all_splits_non_empty": true,
+    "pair_count": 12,
+    "pair_integrity": true,
+    "cross_split_pair_count": 0,
+    "cross_split_near_duplicate_count": 0,
+    "cross_split_exact_duplicate_count": 0,
+    "exact_duplicate_groups": [],
+    "near_duplicate_pairs": [
+      {
+        "case_ids": [
+          "TP-aa17f81f9b715",
+          "TP-8ca01aaecf795"
+        ],
+        "jaccard": 0.987
+      },
+      {
+        "case_ids": [
+          "TP-4a542a215c0fe",
+          "TP-c061757be8410"
+        ],
+        "jaccard": 0.9753
+      },
+      {
+        "case_ids": [
+          "TP-4064b48713bff",
+          "TP-2bd9f67869067"
+        ],
+        "jaccard": 0.9692
+      },
+      {
+        "case_ids": [
+          "TP-a03ab137c92cd",
+          "TP-7e053df29b22d"
+        ],
+        "jaccard": 0.98
+      },
+      {
+        "case_ids": [
+          "TP-1ab1e4143bfe2",
+          "TP-a075dbf48ea46"
+        ],
+        "jaccard": 0.96
+      },
+      {
+        "case_ids": [
+          "TP-0a13b8205a539",
+          "TP-d87d013786214"
+        ],
+        "jaccard": 0.9884
+      },
+      {
+        "case_ids": [
+          "TP-461eaa696317b",
+          "TP-8d923f941e969"
+        ],
+        "jaccard": 0.9318
+      },
+      {
+        "case_ids": [
+          "TP-f6b0d976be267",
+          "TP-4d7d0bbefaf2f"
+        ],
+        "jaccard": 0.9683
+      }
+    ]
+  },
+  "eligibility": {
+    "labels_review_status": "draft_unreviewed",
+    "formal_classification_available": false,
+    "note": "Existing regression labels are still provisional (contrastive: draft_unreviewed / mapped to draft; legacy: draft benchmark labels). This partition is an engineering split, not an independent approved holdout or evidence of model quality."
+  }
+}
